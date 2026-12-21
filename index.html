@@ -12,7 +12,6 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/waves.svg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script defer src="main.js"></script>
 </head>
@@ -29,12 +28,64 @@
         <a href="#research">Research</a>
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#bonner">Service</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </div>
       <a class="btn cv" href="assets/muhammad-hussain-rai-cv.pdf" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> Download CV</a>
     </nav>
   </header>
+  <script>
+    // Set up the menu before the first paint, even if the main script is delayed.
+    {
+      const header = document.querySelector('#site-nav');
+      const nav = document.querySelector('#navigation');
+      const toggle = document.querySelector('.nav-toggle');
+      const cv = header.querySelector('.cv');
+      const mobile = matchMedia('(max-width: 850px)');
+
+      function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        nav.hidden = mobile.matches && !open;
+        if (open) nav.scrollTop = 0;
+      }
+
+      function layoutMenu() {
+        const wasInside = nav.contains(document.activeElement);
+        // The visual and keyboard orders agree on both sides of the breakpoint.
+        if (mobile.matches) toggle.before(cv);
+        else nav.after(cv);
+        toggle.hidden = !mobile.matches;
+        setMenu(false);
+        if (mobile.matches && wasInside) toggle.focus();
+      }
+
+      toggle.addEventListener('click', () => setMenu(nav.hidden));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      nav.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || !mobile.matches) return;
+        setMenu(false);
+        // A selected destination should receive keyboard focus, even on a repeated anchor.
+        const section = document.querySelector(link.hash);
+        section.tabIndex = -1;
+        section.focus({preventScroll: true});
+      });
+      function dismissOutside(event) {
+        if (!nav.hidden && mobile.matches && !toggle.contains(event.target) && !nav.contains(event.target)) setMenu(false);
+      }
+      document.addEventListener('focusin', dismissOutside);
+      document.addEventListener('click', dismissOutside);
+      mobile.addEventListener('change', layoutMenu);
+      layoutMenu();
+      document.documentElement.classList.add('enhanced');
+    }
+  </script>
   <main>
     <section id="hero" aria-labelledby="name">
       <div class="wrap hero-inner">
@@ -48,15 +99,12 @@
           </div>
         </div>
         <div class="portrait">
-          <img src="assets/photos/hussain-768.webp" srcset="assets/photos/hussain-400.webp 400w, assets/photos/hussain-768.webp 768w" sizes="(max-width: 700px) 55vw, (max-width: 1290px) 31vw, 400px" width="769" height="900" fetchpriority="high" loading="eager" alt="Muhammad Hussain Rai in Central Park">
-          <svg class="orbit" viewBox="0 0 520 520" aria-hidden="true" fill="none">
-            <circle cx="260" cy="260" r="222" stroke="#a9c4ed" stroke-width="1"/>
-            <circle cx="260" cy="260" r="241" stroke="#8fb0df" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="1.4"/>
-            <circle cx="77.5" cy="133.6" r="7" fill="#2058cf"/>
-            <circle cx="432" cy="91.2" r="4.5" fill="#739fec"/>
-            <circle cx="458" cy="360.4" r="8" fill="#2358c5"/>
-            <circle cx="93" cy="434" r="4" fill="#76a7ff"/>
-          </svg>
+          <img src="assets/photos/hussain-768.webp" srcset="assets/photos/hussain-400.webp 400w, assets/photos/hussain-768.webp 768w" sizes="(max-width: 700px) 100vw, 54vw" width="769" height="900" fetchpriority="high" loading="eager" alt="Muhammad Hussain Rai in Central Park">
+        </div>
+        <div class="hero-paging" role="group" aria-label="Featured photos" hidden>
+          <span class="photo-label" aria-live="polite" aria-atomic="true">Central Park, New York</span>
+          <button class="round" aria-label="Previous featured photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+          <button class="round" aria-label="Next featured photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
     </section>
@@ -147,6 +195,12 @@
           <p class="bio">I’m a chemistry graduate from Government College University Faisalabad in Pakistan. I studied carbon adsorbents in the lab. I’m interested in how these materials perform when the water source changes.</p>
           <p>I represented Pakistan at Concord University as a Global UGRAD exchange student. Back at GCUF, I founded the university’s first American Chemical Society student chapter.</p>
           <a class="text-link" href="assets/muhammad-hussain-rai-cv.pdf">View my CV (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <figure class="campus">
+            <a class="show-photo" href="assets/photos/concord-1440.webp">
+              <img src="assets/photos/concord-400.webp" srcset="assets/photos/concord-400.webp 400w, assets/photos/concord-768.webp 768w, assets/photos/concord-1440.webp 1440w" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 40vw, 470px" width="2621" height="3481" loading="lazy" decoding="async" alt="Holding the Pakistani flag beside the Concord University sign">
+            </a>
+            <figcaption>Global UGRAD exchange · West Virginia, 2024</figcaption>
+          </figure>
         </div>
         <div>
           <div id="education">
@@ -180,45 +234,114 @@
       </div>
     </section>
 
-    <section id="experience" class="section wrap split" aria-labelledby="experience-title">
-      <div class="experience-intro">
+    <section id="experience" class="section wrap" aria-labelledby="experience-title">
+      <div class="heading">
         <h2 id="experience-title">Experience</h2>
         <div class="jump" role="group" aria-label="Experience topics">
-          <a href="#volunteering">Leadership &amp; service <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-          <a href="#achievements">Awards &amp; affiliations <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-          <a href="#interview">Exchange stories <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a href="#volunteering">Leadership &amp; service</a>
+          <a href="#achievements">Awards &amp; affiliations</a>
+          <a href="#networking">Exchange stories</a>
         </div>
-        <figure>
-          <img src="assets/photos/concord-400.webp" srcset="assets/photos/concord-400.webp 400w, assets/photos/concord-768.webp 768w, assets/photos/concord-1440.webp 1440w" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 36vw, 400px" width="2621" height="3481" loading="lazy" decoding="async" alt="Holding the Pakistani flag beside the Concord University sign">
-          <figcaption>Global UGRAD exchange · West Virginia, 2024</figcaption>
-        </figure>
       </div>
       <div class="history">
         <div id="impact">
+          <a class="show-photo" href="assets/photos/chemcon-800.webp">
+            <img src="assets/photos/chemcon-400.webp" srcset="assets/photos/chemcon-400.webp 400w, assets/photos/chemcon-768.webp 768w, assets/photos/chemcon-800.webp 800w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="800" height="800" loading="lazy" decoding="async" alt="Muhammad Hussain Rai at CHEMCON 25">
+          </a>
           <span class="date">Founded Jan 2025</span>
           <h3>ACS Student Chapter, GCUF</h3>
           <p>I led a team of 25 students and worked with faculty to organize scientific events. Our May 2026 seminar on AI-driven spectroscopy drew more than 130 attendees.</p>
           <p>At CHEMCON 25, I coordinated the scientific poster competition and handled submissions and presentations for 52 participants from across Pakistan.</p>
         </div>
         <div>
+          <a class="show-photo" href="assets/photos/talk-800.webp">
+            <img src="assets/photos/talk-400.webp" srcset="assets/photos/talk-400.webp 400w, assets/photos/talk-768.webp 768w, assets/photos/talk-800.webp 800w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="800" height="832" loading="lazy" decoding="async" alt="Giving a presentation about Pakistan at Concord University">
+          </a>
           <span class="date">Aug – Dec 2024</span>
           <h3>Cultural ambassador</h3>
-          <p>During the U.S. Department of State’s Global UGRAD program, I gave talks about Pakistan, interviewed civic and student leaders and co-hosted a Pakistani dinner for more than 50 people at Concord University.</p>
+          <p>During the U.S. Department of State’s Global UGRAD program, I gave talks about Pakistan, interviewed civic and student leaders and helped organize cultural celebrations at Concord University.</p>
         </div>
         <div>
+          <a class="show-photo" href="assets/photos/teaching-1280.webp">
+            <img src="assets/photos/teaching-400.webp" srcset="assets/photos/teaching-400.webp 400w, assets/photos/teaching-768.webp 768w, assets/photos/teaching-1280.webp 1280w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="1280" height="720" loading="lazy" decoding="async" alt="Teaching a class at Paramount School of Science, Okara">
+          </a>
           <span class="date">Sep 2021 – Dec 2022</span>
           <h3>Science teacher</h3>
           <p>At Paramount School of Science in Okara, I taught secondary chemistry and biology, led laboratory demonstrations and mentored students preparing for science fairs.</p>
         </div>
+      </div>
+      <div class="recognition">
         <div id="volunteering">
           <h3>Leadership &amp; service</h3>
-          <p>I founded the Dar-ul-Ilm village library in 2021. It holds close to 2,000 books. As content head for Ideological Warriors, I organized social awareness events and worked on flood relief fundraising.</p>
-          <p id="bonner">At Concord University’s Bonner House, I spent more than 20 hours volunteering on projects for children, including washing and sorting clothes for a community closet.</p>
+          <p id="opinions">I founded the Dar-ul-Ilm village library in 2021. It now holds close to 2,000 books. Teaching in Okara showed me how unevenly students can access learning materials and why the library matters.</p>
+          <p>As content head for Ideological Warriors, I organized social awareness events and helped raise money for flood relief.</p>
+          <a class="text-link" href="#bonner">My work at Bonner House <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div id="achievements">
           <h3>Awards &amp; affiliations</h3>
           <p>I was one of 54 Global UGRAD scholars selected from more than 36,000 applicants in Pakistan. I earned the IREX Leadership Badge, completed the IREX Alumni Academy and received the Best Teacher Award at Paramount School of Science.</p>
           <p>I’m an American Chemical Society affiliate and a member of the Pakistan-U.S. Alumni Network.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bonner" class="section" aria-labelledby="service-title">
+      <div class="wrap">
+        <div class="service-intro">
+          <div>
+            <p class="eyebrow">Community service</p>
+            <h2 id="service-title">Bonner House</h2>
+            <p>Concord University · Athens, West Virginia</p>
+          </div>
+          <p>From August to November 2024, I volunteered for <strong>more than 20 hours</strong> on projects supporting children who had lost their parents. For the children’s clothing closet, I sorted donations, washed tie-dye shirts by hand and checked each piece before putting it away.</p>
+        </div>
+        <div class="service-photos">
+          <figure>
+            <a class="show-photo" href="assets/photos/sorting-1400.webp">
+              <img src="assets/photos/sorting-400.webp" srcset="assets/photos/sorting-400.webp 400w, assets/photos/sorting-768.webp 768w, assets/photos/sorting-1400.webp 1400w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="1400" height="1866" loading="lazy" decoding="async" alt="Sorting stacks of donated tie-dye shirts at Bonner House">
+            </a>
+            <figcaption>Sorting the donations</figcaption>
+          </figure>
+          <figure>
+            <a class="show-photo" href="assets/photos/washing-1400.webp">
+              <img src="assets/photos/washing-400.webp" srcset="assets/photos/washing-400.webp 400w, assets/photos/washing-768.webp 768w, assets/photos/washing-1400.webp 1400w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="1400" height="1866" loading="lazy" decoding="async" alt="Washing a donated shirt by hand at the sink">
+            </a>
+            <figcaption>Hand-washing each piece</figcaption>
+          </figure>
+          <figure>
+            <a class="show-photo" href="assets/photos/tie-dye-1400.webp">
+              <img src="assets/photos/tie-dye-400.webp" srcset="assets/photos/tie-dye-400.webp 400w, assets/photos/tie-dye-768.webp 768w, assets/photos/tie-dye-1400.webp 1400w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="1400" height="1866" loading="lazy" decoding="async" alt="Inspecting a pink and blue tie-dye shirt for the children’s closet">
+            </a>
+            <figcaption>Ready for the closet</figcaption>
+          </figure>
+        </div>
+        <blockquote>“Science took me to America. <em>Service kept me grounded.</em>”</blockquote>
+      </div>
+    </section>
+
+    <section class="section wrap" id="networking" aria-labelledby="networking-cards">
+      <h2 id="networking-cards">Stories from my exchange</h2>
+      <div class="stories">
+        <div>
+          <a class="show-photo" href="assets/photos/president-1440.webp">
+            <img src="assets/photos/president-400.webp" srcset="assets/photos/president-400.webp 400w, assets/photos/president-768.webp 768w, assets/photos/president-1440.webp 1440w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="2800" height="1870" loading="lazy" decoding="async" alt="With Dr. Kendra Boggess outdoors at Concord University">
+          </a>
+          <h3>Meeting the president</h3>
+          <p>I met Dr. Kendra Boggess, then president of Concord University. Conversations with her and my classmates taught me to ask better questions and listen longer.</p>
+        </div>
+        <div id="interview">
+          <a class="show-photo" href="assets/photos/city-hall-1440.webp">
+            <img src="assets/photos/city-hall-400.webp" srcset="assets/photos/city-hall-400.webp 400w, assets/photos/city-hall-768.webp 768w, assets/photos/city-hall-1440.webp 1440w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="2400" height="1350" loading="lazy" decoding="async" alt="Interviewing Mike Webb in his office at Princeton City Hall">
+          </a>
+          <h3>At City Hall</h3>
+          <p>In October 2024, I interviewed Princeton City Manager Mike Webb in West Virginia. I asked him, “What are the leadership challenges of your job as City Manager?”</p>
+        </div>
+        <div>
+          <a class="show-photo" href="assets/photos/cooking-800.webp">
+            <img src="assets/photos/cooking-400.webp" srcset="assets/photos/cooking-400.webp 400w, assets/photos/cooking-768.webp 768w, assets/photos/cooking-800.webp 800w" sizes="(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 380px" width="800" height="468" loading="lazy" decoding="async" alt="Preparing a Pakistani dinner at Concord’s International Center">
+          </a>
+          <h3>A Pakistani dinner</h3>
+          <p>I worked with Concord’s International Center to host a Pakistani dinner for more than 50 guests. I came away thinking that a shared dinner can do what a thousand policy papers cannot.</p>
         </div>
       </div>
     </section>
@@ -233,22 +356,6 @@
           </div>
         </div>
         <ul class="photos">
-          <li><a href="assets/photos/chemcon-800.webp">
-            <img src="assets/photos/chemcon-400.webp" srcset="assets/photos/chemcon-400.webp 400w, assets/photos/chemcon-768.webp 768w, assets/photos/chemcon-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="800" loading="lazy" decoding="async" alt="">
-            <span>CHEMCON 25</span>
-          </a></li>
-          <li><a href="assets/photos/president-1440.webp">
-            <img src="assets/photos/president-400.webp" srcset="assets/photos/president-400.webp 400w, assets/photos/president-768.webp 768w, assets/photos/president-1440.webp 1440w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="2800" height="1870" loading="lazy" decoding="async" alt="">
-            <span>With Dr. Kendra Boggess, then President of Concord University</span>
-          </a></li>
-          <li><a href="assets/photos/handshake-816.webp">
-            <img src="assets/photos/handshake-400.webp" srcset="assets/photos/handshake-400.webp 400w, assets/photos/handshake-768.webp 768w, assets/photos/handshake-816.webp 816w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="816" height="1088" loading="lazy" decoding="async" alt="">
-            <span>Handshake with City Manager Mike Webb at Princeton City Hall</span>
-          </a></li>
-          <li><a href="assets/photos/concord-1440.webp">
-            <img src="assets/photos/concord-400.webp" srcset="assets/photos/concord-400.webp 400w, assets/photos/concord-768.webp 768w, assets/photos/concord-1440.webp 1440w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="2621" height="3481" loading="lazy" decoding="async" alt="">
-            <span>At Concord University, West Virginia</span>
-          </a></li>
           <li><a href="assets/photos/reunion-1440.webp">
             <img src="assets/photos/reunion-400.webp" srcset="assets/photos/reunion-400.webp 400w, assets/photos/reunion-768.webp 768w, assets/photos/reunion-1440.webp 1440w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="2400" height="1799" loading="lazy" decoding="async" alt="">
             <span>Pakistan-U.S. Alumni Network reunion</span>
@@ -257,17 +364,13 @@
             <img src="assets/photos/irex-400.webp" srcset="assets/photos/irex-400.webp 400w, assets/photos/irex-768.webp 768w, assets/photos/irex-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="427" loading="lazy" decoding="async" alt="">
             <span>IREX Workshop, DC</span>
           </a></li>
-          <li><a href="assets/photos/teaching-1280.webp">
-            <img src="assets/photos/teaching-400.webp" srcset="assets/photos/teaching-400.webp 400w, assets/photos/teaching-768.webp 768w, assets/photos/teaching-1280.webp 1280w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="1280" height="720" loading="lazy" decoding="async" alt="">
-            <span>Teaching at Paramount School</span>
+          <li><a href="assets/photos/handshake-816.webp">
+            <img src="assets/photos/handshake-400.webp" srcset="assets/photos/handshake-400.webp 400w, assets/photos/handshake-768.webp 768w, assets/photos/handshake-816.webp 816w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="816" height="1088" loading="lazy" decoding="async" alt="">
+            <span>Handshake with City Manager Mike Webb at Princeton City Hall</span>
           </a></li>
           <li><a href="assets/photos/annual-function-1400.webp">
             <img src="assets/photos/annual-function-400.webp" srcset="assets/photos/annual-function-400.webp 400w, assets/photos/annual-function-768.webp 768w, assets/photos/annual-function-1400.webp 1400w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="1400" height="935" loading="lazy" decoding="async" alt="">
             <span>Students’ annual function</span>
-          </a></li>
-          <li><a href="assets/photos/talk-800.webp">
-            <img src="assets/photos/talk-400.webp" srcset="assets/photos/talk-400.webp 400w, assets/photos/talk-768.webp 768w, assets/photos/talk-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="832" loading="lazy" decoding="async" alt="">
-            <span>Pakistan Cultural Talk, International Center</span>
           </a></li>
           <li><a href="assets/photos/culture-800.webp">
             <img src="assets/photos/culture-400.webp" srcset="assets/photos/culture-400.webp 400w, assets/photos/culture-768.webp 768w, assets/photos/culture-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="832" loading="lazy" decoding="async" alt="">
@@ -284,6 +387,26 @@
           <li><a href="assets/photos/dinner-800.webp">
             <img src="assets/photos/dinner-400.webp" srcset="assets/photos/dinner-400.webp 400w, assets/photos/dinner-768.webp 768w, assets/photos/dinner-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="468" loading="lazy" decoding="async" alt="">
             <span>Pakistani Dinner Night, Concord University</span>
+          </a></li>
+          <li><a href="assets/photos/chemcon-800.webp">
+            <img src="assets/photos/chemcon-400.webp" srcset="assets/photos/chemcon-400.webp 400w, assets/photos/chemcon-768.webp 768w, assets/photos/chemcon-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="800" loading="lazy" decoding="async" alt="">
+            <span>CHEMCON 25</span>
+          </a></li>
+          <li><a href="assets/photos/president-1440.webp">
+            <img src="assets/photos/president-400.webp" srcset="assets/photos/president-400.webp 400w, assets/photos/president-768.webp 768w, assets/photos/president-1440.webp 1440w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="2800" height="1870" loading="lazy" decoding="async" alt="">
+            <span>With Dr. Kendra Boggess, then President of Concord University</span>
+          </a></li>
+          <li><a href="assets/photos/concord-1440.webp">
+            <img src="assets/photos/concord-400.webp" srcset="assets/photos/concord-400.webp 400w, assets/photos/concord-768.webp 768w, assets/photos/concord-1440.webp 1440w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="2621" height="3481" loading="lazy" decoding="async" alt="">
+            <span>At Concord University, West Virginia</span>
+          </a></li>
+          <li><a href="assets/photos/teaching-1280.webp">
+            <img src="assets/photos/teaching-400.webp" srcset="assets/photos/teaching-400.webp 400w, assets/photos/teaching-768.webp 768w, assets/photos/teaching-1280.webp 1280w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <span>Teaching at Paramount School</span>
+          </a></li>
+          <li><a href="assets/photos/talk-800.webp">
+            <img src="assets/photos/talk-400.webp" srcset="assets/photos/talk-400.webp 400w, assets/photos/talk-768.webp 768w, assets/photos/talk-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="832" loading="lazy" decoding="async" alt="">
+            <span>Pakistan Cultural Talk, International Center</span>
           </a></li>
           <li><a href="assets/photos/cooking-800.webp">
             <img src="assets/photos/cooking-400.webp" srcset="assets/photos/cooking-400.webp 400w, assets/photos/cooking-768.webp 768w, assets/photos/cooking-800.webp 800w" sizes="(max-width: 700px) 92vw, (max-width: 940px) 44vw, (max-width: 1350px) 28vw, 380px" width="800" height="468" loading="lazy" decoding="async" alt="">
@@ -346,20 +469,6 @@
             <span>A thank-you from the penguin exhibit</span>
           </a></li>
         </ul>
-        <div class="stories">
-          <div id="interview">
-            <h3>At City Hall</h3>
-            <p>In October 2024, I interviewed Princeton City Manager Mike Webb in West Virginia. I asked him, “What are the leadership challenges of your job as City Manager?”</p>
-          </div>
-          <div id="networking">
-            <h3 id="networking-cards">On exchange</h3>
-            <p>From meeting Dr. Kendra Boggess, then president of Concord University, to speaking with classmates, my exchange taught me to ask better questions and listen longer.</p>
-          </div>
-          <div id="opinions">
-            <h3>Access to education</h3>
-            <p>Teaching in Okara reminded me how unevenly learning opportunities are distributed. It’s one reason the village library matters to me.</p>
-          </div>
-        </div>
       </div>
       <dialog aria-label="Photo viewer">
         <button class="round dismiss" aria-label="Close photo" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
@@ -371,22 +480,23 @@
         </div>
       </dialog>
     </section>
-    <section id="contact" class="section wrap split" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Get in touch</h2>
-        <p>I welcome conversations about research collaborations, graduate opportunities and materials for water treatment.</p>
-      </div>
-      <div>
-        <a class="email" href="mailto:contact@hussainrai.me">contact@hussainrai.me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-        <div class="contact-links">
-          <a href="https://linkedin.com/in/iamhussainrai"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 11v6M7.5 7.5v.2M11.5 11v6m0-3a2.6 2.6 0 1 1 5.2 0v3"/></svg> LinkedIn</a>
-          <a href="tel:+923207983598"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5z"/></svg> +92 320 7983598</a>
-        </div>
-        <div class="social">
-          <a href="https://wa.me/13048880878">WhatsApp</a>
-          <a href="https://instagram.com/iam_hussainrai">Instagram</a>
-          <a href="https://www.tiktok.com/@iam_hussainrai">TikTok</a>
-          <a href="https://facebook.com/rai.hussain.505">Facebook</a>
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <img src="assets/photos/sunset-400.webp" srcset="assets/photos/sunset-400.webp 400w, assets/photos/sunset-768.webp 768w, assets/photos/sunset-1440.webp 1440w" sizes="100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Watching the New York skyline at sunset">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>I welcome conversations about research collaborations, graduate opportunities and materials for water treatment.</p>
+          <a class="email" href="mailto:contact@hussainrai.me">contact@hussainrai.me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <div class="contact-links">
+            <a href="https://linkedin.com/in/iamhussainrai"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 11v6M7.5 7.5v.2M11.5 11v6m0-3a2.6 2.6 0 1 1 5.2 0v3"/></svg> LinkedIn</a>
+            <a href="tel:+923207983598"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5z"/></svg> +92 320 7983598</a>
+          </div>
+          <div class="social">
+            <a href="https://wa.me/13048880878">WhatsApp</a>
+            <a href="https://instagram.com/iam_hussainrai">Instagram</a>
+            <a href="https://www.tiktok.com/@iam_hussainrai">TikTok</a>
+            <a href="https://facebook.com/rai.hussain.505">Facebook</a>
+          </div>
         </div>
       </div>
     </section>

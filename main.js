@@ -2,51 +2,8 @@
 
 const header = document.querySelector('#site-nav');
 const nav = document.querySelector('#navigation');
-const toggle = document.querySelector('.nav-toggle');
-const cv = header.querySelector('.cv');
 const mobile = matchMedia('(max-width: 850px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-function setMenu(open) {
-  toggle.setAttribute('aria-expanded', String(open));
-  nav.hidden = mobile.matches && !open;
-  if (open) nav.scrollTop = 0;
-}
-
-function layoutMenu() {
-  const wasInside = nav.contains(document.activeElement);
-  // The visual and keyboard orders agree on both sides of the breakpoint.
-  if (mobile.matches) toggle.before(cv);
-  else nav.after(cv);
-  toggle.hidden = !mobile.matches;
-  setMenu(false);
-  if (mobile.matches && wasInside) toggle.focus();
-}
-
-toggle.addEventListener('click', () => setMenu(nav.hidden));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
-    setMenu(false);
-    toggle.focus();
-  }
-});
-nav.addEventListener('click', event => {
-  const link = event.target.closest('a');
-  if (!link || !mobile.matches) return;
-  setMenu(false);
-  // A selected destination should receive keyboard focus, even on a repeated anchor.
-  const section = document.querySelector(link.hash);
-  section.tabIndex = -1;
-  section.focus({preventScroll: true});
-});
-function dismissOutside(event) {
-  if (!nav.hidden && mobile.matches && !toggle.contains(event.target) && !nav.contains(event.target)) setMenu(false);
-}
-document.addEventListener('focusin', dismissOutside);
-document.addEventListener('click', dismissOutside);
-mobile.addEventListener('change', layoutMenu);
-layoutMenu();
-document.documentElement.classList.add('enhanced');
 
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
@@ -68,6 +25,42 @@ updateLocation();
 // Keep the list and ordinary full-image links as the no-script gallery.
 const strip = document.querySelector('.photos');
 const photos = [...strip.querySelectorAll('a')];
+
+// Each change is visitor-initiated. Keep the displayed photo until the next one decodes.
+const portrait = document.querySelector('.portrait');
+const heroPaging = document.querySelector('.hero-paging');
+const photoLabel = heroPaging.querySelector('.photo-label');
+const featured = [
+  {image: portrait.querySelector('img'), caption: photoLabel.textContent},
+  {image: strip.querySelector('a[href*="/chemcon-"] img'), caption: 'CHEMCON 25', alt: 'Muhammad Hussain Rai at CHEMCON 25'},
+  {image: strip.querySelector('a[href*="/new-york-"] img'), caption: 'New York City', alt: 'Muhammad Hussain Rai on the waterfront in New York City'}
+];
+let featuredIndex = 0;
+async function stepPhoto(direction) {
+  const index = (featuredIndex + direction + featured.length) % featured.length;
+  const {image, caption, alt} = featured[index];
+  const next = image.cloneNode();
+  next.loading = 'eager';
+  next.sizes = featured[0].image.sizes;
+  next.alt = alt || image.alt;
+  heroPaging.querySelectorAll('button').forEach(button => button.setAttribute('aria-disabled', 'true'));
+  try {
+    await next.decode();
+    portrait.replaceChildren(next);
+    featuredIndex = index;
+    photoLabel.textContent = caption;
+  } catch {
+    photoLabel.textContent = 'Photo unavailable';
+  } finally {
+    heroPaging.querySelectorAll('button').forEach(button => button.removeAttribute('aria-disabled'));
+  }
+}
+heroPaging.hidden = false;
+heroPaging.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button && !button.hasAttribute('aria-disabled')) stepPhoto(button === heroPaging.lastElementChild ? 1 : -1);
+});
+
 const paging = document.querySelector('.paging');
 const dialog = document.querySelector('dialog');
 paging.hidden = false;
@@ -89,7 +82,10 @@ if (dialog.showModal) {
     dialog.querySelector('span').textContent = (active + 1) + ' / ' + photos.length + ' · ' + photo.textContent.trim();
     dialog.querySelector('img').src = photo.href;
   }
-  photos.forEach((link, index) => link.addEventListener('click', event => {
+  // Story images open at their matching position in the complete gallery.
+  document.querySelectorAll('.photos a, .show-photo').forEach(link => link.addEventListener('click', event => {
+    const index = photos.findIndex(photo => photo.href === link.href);
+    if (index < 0) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     display(index);

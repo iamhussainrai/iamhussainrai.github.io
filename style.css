@@ -5,7 +5,9 @@
 :root {
   --ink: #0c203e;
   --body: #41516a;
-  --accent: #164fc5;
+  --accent: #1352ae;
+  --gold: #ffcc71;
+  --teal: #006960;
   --line: #dbe3ee;
   --mist: #f6f9fd;
   --serif: Newsreader, Georgia, serif;
@@ -53,8 +55,8 @@ p { text-wrap: pretty }
 nav, #navigation { display: flex; align-items: center }
 nav { justify-content: space-between; min-height: calc(var(--header) - 1px) }
 .logo { display: flex; align-items: center; min-height: 48px; padding-top: .2em; font: 400 2.12rem/1 var(--serif); letter-spacing: -.05em; color: var(--ink); -webkit-text-stroke: .45px }
-.logo span { color: var(--accent); margin-left: 1px }
-#navigation { gap: clamp(20px, 2.65vw, 42px); padding-left: 4% }
+.logo span { color: #da8421; margin-left: 1px }
+#navigation { gap: clamp(18px, 2.2vw, 34px) }
 #navigation a { display: flex; min-height: 48px; align-items: center; position: relative; color: var(--ink); font-size: .97rem; font-weight: 520 }
 #navigation a:hover, #navigation a[aria-current] { color: var(--accent) }
 #navigation a[aria-current]::after { position: absolute; content: ""; inset: auto 0 0; height: 2px; background: currentColor }
@@ -62,26 +64,45 @@ nav { justify-content: space-between; min-height: calc(var(--header) - 1px) }
 
 /* Introduction */
 #hero {
-  background: url(assets/waves.svg) center bottom / 100% 100% no-repeat,
-    radial-gradient(ellipse 48% 80% at 81% 68%, #deebff 0%, transparent 96%),
-    linear-gradient(110deg, #fcfdff 11%, #f3f8ff 85%);
-  overflow: clip; border-bottom: 1px solid var(--line);
+  position: relative; isolation: isolate; color: #fff;
+  background: radial-gradient(ellipse 65% 130% at 56% 70%, #0b525d, transparent 85%), #081f3d;
 }
-.hero-inner { display: grid; grid-template-columns: 56% 44%; align-items: center; padding-block: clamp(55px, 4.8vw, 74px) }
+.hero-inner { padding-block: clamp(60px, 5.15vw, 84px) }
+.intro { width: 53% }
+.portrait { position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(54%, 920px) }
+.portrait img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 34%;
+  mask-image: linear-gradient(to right, transparent, #0001 9%, #000 40%);
+}
+.portrait img[src*="/chemcon-"] { object-position: center 20% }
+.portrait img[src*="/new-york-"] { object-position: center 52% }
+.portrait::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, #031328ec, #031328a6 11%, transparent 31%);
+  mask-image: linear-gradient(to right, transparent, black 34%);
+}
+.hero-paging {
+  display: flex; align-items: center; justify-content: end; gap: 10px;
+  position: absolute; bottom: 26px; right: max(5%, (100% - 1200px)/2);
+}
+.hero-paging .round, .actions .btn:not(.primary) { color: white; border-color: #ffffff99; background: #04183259 }
+.hero-paging .round:hover, .actions .btn:not(.primary):hover { background: #fff; color: var(--ink) }
+.photo-label { margin-right: 10px; font-size: .9rem; font-weight: 550; letter-spacing: .01em; text-shadow: 0 1px 3px #081f3d }
+#hero :focus-visible, #contact :focus-visible { outline-color: white }
 .eyebrow, .kind, .date { font-size: .78rem; color: var(--accent); font-weight: 700; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase }
 .eyebrow { display: flex; align-items: center; gap: 14px }
 .eyebrow::before { content: ""; width: 38px; height: 2px; background: currentColor }
-h1 { font-size: clamp(4.5rem, 7vw, 6.4rem); line-height: .97; margin: .29em 0 .115em; letter-spacing: -.024em; word-spacing: .025em }
-em { color: var(--accent); font-weight: inherit }
+h1 { color: white; font-size: clamp(4.5rem, 7vw, 6.4rem); line-height: .97; margin: .29em 0 .115em; letter-spacing: -.024em; word-spacing: .025em }
+h1 em, .intro .eyebrow { color: var(--gold) }
 .lead { font-size: clamp(1.1rem, 1.435vw, 1.28rem); max-width: 26.6em; line-height: 1.56; letter-spacing: -.012em }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(24px, 2.35vw, 36px) }
-.actions .primary { gap: 1em }
-.portrait { width: 75%; aspect-ratio: 1; justify-self: center; position: relative }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; border-radius: 50%; box-shadow: 0 10px 38px #174e9e15 }
-.orbit { position: absolute; width: 130%; height: 130%; top: -15%; left: -15% }
+.actions .primary { gap: 1em; color: #091e36; background: var(--gold); border-color: var(--gold) }
+.actions .primary:hover { background: #ffdf9b; border-color: #ffdf9b }
 
 /* Research */
 #research { padding-top: clamp(40px, 3.45vw, 54px) }
+.project:nth-child(2) .kind { color: #a04714 }
+.project:nth-child(3) .kind { color: var(--teal) }
 .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(20px, 1.65vw, 26px); gap: 6px 20px }
 .heading h2 { padding-top: .13em }
 .model-link { gap: 10px }
@@ -134,7 +155,7 @@ summary:hover { color: #112f78 }
 /* Academic background */
 .split { display: grid; grid-template-columns: 4fr 5fr; gap: 11% }
 .split h2 { margin-bottom: .44em }
-.bio, #contact p { font-size: 1.13rem; color: var(--ink) }
+.bio { font-size: 1.13rem; color: var(--ink) }
 .text-link { margin-top: 12px }
 .degree { margin-top: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
 .date { display: block; margin-bottom: 9px; letter-spacing: .08em }
@@ -142,10 +163,41 @@ summary:hover { color: #112f78 }
 .degree p { font-size: .97rem }
 .degree details p { padding-bottom: 12px }
 #skills { margin-top: 32px }
-#skills h3, .history h3, .stories h3 { margin-bottom: .4em }
-.history > div + div { margin-top: 30px; padding-top: 36px; border-top: 1px solid var(--line) }
-.jump { display: flex; flex-direction: column; align-items: start }
-.jump a { gap: 10px }
+#skills h3, .history h3, .stories h3, .recognition h3 { margin-bottom: .4em }
+.campus { margin-top: 24px }
+.campus img { aspect-ratio: 1.55; object-position: 50% 44% }
+figcaption { margin-top: .65em; font-size: .88rem }
+.show-photo { display: block; border-radius: 12px; cursor: zoom-in }
+.show-photo img { width: 100%; object-fit: cover; border-radius: inherit }
+.show-photo:hover { box-shadow: 0 0 0 3px white, 0 0 0 5px var(--accent) }
+.jump { display: flex; column-gap: 24px; flex-wrap: wrap }
+.history, .service-photos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--gap) }
+.history .show-photo, .stories .show-photo { margin-bottom: 22px }
+.history img { aspect-ratio: 1.45; object-position: center 33% }
+.history img[src*="/chemcon-"] { object-position: center 23% }
+.history .date { color: var(--teal) }
+.history h3, .stories h3 { font-size: clamp(1.65rem, 2.05vw, 1.95rem) }
+.recognition {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8%;
+  margin-top: 42px; padding-top: 40px; border-top: 1px solid var(--line);
+}
+
+/* Bonner House */
+#bonner { background: #fff2e6; color: #593f3b }
+.service-intro { display: grid; grid-template-columns: 41% 1fr; gap: 8%; align-items: center }
+.service-intro h2 { margin: .32em 0 .12em; font-size: clamp(2.65rem, 4.8vw, 4.8rem); color: #512333 }
+.service-intro .eyebrow, .service-intro strong { color: #a53735 }
+.service-intro > p { font-size: 1.07rem }
+.service-photos { margin-top: clamp(26px, 3.1vw, 48px) }
+.service-photos img { aspect-ratio: 4/5; object-position: center top }
+.service-photos figcaption { font-size: .97rem; font-weight: 550 }
+#bonner blockquote {
+  text-align: center; margin: clamp(30px, 3.4vw, 52px) 0 0; color: #512333;
+  font: 400 clamp(1.8rem, 2.8vw, 2.75rem)/1.18 var(--serif); letter-spacing: -.02em; text-wrap: balance;
+}
+#bonner em { color: #a53735 }
+.stories { margin-top: 28px }
+.stories img { aspect-ratio: 16/9; object-position: center 30% }
 
 /* Gallery supports native scroll, plain links, and an optional viewer. */
 .photos {
@@ -158,8 +210,6 @@ summary:hover { color: #112f78 }
 .photos a:hover { color: var(--accent) }
 .photos a:focus-visible { outline-offset: 2px }
 .photos img { width: 100%; aspect-ratio: 1.38; object-fit: cover; object-position: 50% 38%; border-radius: 10px; background: #e0ebfa; margin-bottom: .7rem }
-.stories { margin-top: 44px }
-.stories h3 { font-size: 1.65rem }
 dialog { width: min(900px, 100% - 28px); padding: 0; background: #0c1525; border: 0; color: #fff; border-radius: 12px }
 dialog::backdrop { background: #08152be0 }
 body:has(dialog[open]) { overflow: hidden }
@@ -167,18 +217,31 @@ dialog > img { width: 100%; height: 65vh; height: min(68dvh, 720px); object-fit:
 .dismiss { position: absolute; top: 10px; right: 10px }
 dialog > div { padding: 14px; justify-content: space-between }
 dialog span { flex: 1; font-size: .96rem; text-align: center; line-height: 1.35 }
-#contact { align-items: center }
-.email { color: var(--accent); font: 400 clamp(1.75rem, 3.15vw, 2.9rem)/1.15 var(--serif); letter-spacing: -.02em }
+/* Contact */
+#contact { isolation: isolate; position: relative; color: white; background: #111d37 }
+#contact > img {
+  position: absolute; inset: 0 auto 0 0; z-index: -1; width: 67%; height: 100%;
+  object-fit: cover; object-position: 35% 58%;
+  mask-image: linear-gradient(to right, black 48%, #0002 78%, transparent);
+}
+#contact .wrap > div { width: 47%; margin-left: auto }
+#contact h2 { color: white; margin-bottom: .36em }
+#contact p { font-size: 1.1rem; margin-bottom: 24px; max-width: 28em }
+.email { color: var(--gold); font: 400 clamp(1.75rem, 3.15vw, 2.9rem)/1.15 var(--serif); letter-spacing: -.02em }
 .email .icon { width: .86em; height: .86em }
 .contact-links, .social, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px }
-.contact-links { color: var(--ink); margin: 20px 0 8px }
+.contact-links { margin: 14px 0 2px }
 .social { font-size: .93rem }
 footer { padding-block: 22px; border-top: 1px solid var(--line); justify-content: space-between; font-size: .9rem }
 footer a { color: var(--accent) }
 
+@media (min-width: 1840px) {
+  .portrait { right: calc(50% - 920px); mask-image: linear-gradient(to left, transparent, black 18%) }
+  #contact > img { width: 1250px; left: calc(50% - 935px); mask-image: linear-gradient(to right, transparent, black 10% 48%, #0002 78%, transparent) }
+}
 @media (max-width: 1120px) {
   .wrap { width: 89% }
-  #navigation { padding-left: 0; gap: 2.1vw }
+  #navigation { gap: 2.1vw }
   .split { gap: 7% }
   .intro .lead { max-width: 96% }
   .project h3 { font-size: 1.7rem }
@@ -186,7 +249,12 @@ footer a { color: var(--accent) }
 @media (max-width: 940px) {
   :root { --header: 70px }
   .wrap { width: 91% }
-  .hero-inner { grid-template-columns: 55% 45%; padding-block: 54px }
+  .hero-inner { padding-block: 54px }
+  .hero-paging { right: 4.5%; bottom: 18px; gap: 8px }
+  .photo-label { font-size: .83rem; margin-right: 3px }
+  .jump { column-gap: 14px }
+  .jump a { font-size: .92rem }
+  .service-intro { gap: 4% }
   h1 { font-size: 7.8vw }
   .lead { font-size: 1.03rem }
   .actions { gap: 10px }
@@ -202,7 +270,7 @@ footer a { color: var(--accent) }
   #illustration { grid-template-columns: 1fr 1fr; gap: 10px; padding: 24px }
   .photos li { width: calc((100% - var(--gap)) / 2) }
   .split { gap: 5%; grid-template-columns: 1fr 1.1fr }
-  .status, .stories p { font-size: .94rem }
+  .status, .stories p, .history p { font-size: .94rem }
 }
 @media (max-width: 850px) {
   /* With no script, all links form a second row and the header scrolls away. */
@@ -234,10 +302,13 @@ footer a { color: var(--accent) }
 @media (max-width: 700px) {
   :root { --header: 66px }
   .wrap { width: calc(100% - 42px) }
-  .hero-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 42px 0 44px; gap: 42px }
-  #hero { background: radial-gradient(ellipse 82% 44% at 85% 22%, #dfecff, transparent),linear-gradient(120deg,#fcfdff,#f3f8ff); position: relative; isolation: isolate }
-  #hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: min(90vw, 410px); background: url(assets/waves.svg) 100% 110% / 172% 120% no-repeat; mask-image: linear-gradient(#000 60%, transparent 95%) }
-  .portrait { grid-row: 1; width: min(49vw, 230px) }
+  .hero-inner { padding: 0 0 40px; display: flex; flex-direction: column }
+  #hero { --photo-height: min(86vw, 520px); background: #092840 }
+  .portrait { position: relative; order: -2; width: 100vw; height: var(--photo-height); align-self: center }
+  .portrait img { mask-image: linear-gradient(black 58%, #0004 85%, transparent); object-position: center 37% }
+  .portrait::after { display: none }
+  .hero-paging { right: 5%; bottom: auto; top: calc(var(--photo-height) - 58px) }
+  .intro { width: 100%; margin-top: 12px; text-align: center }
   .eyebrow { font-size: .7rem; gap: 10px }
   .intro .eyebrow { justify-content: center }
   .intro .eyebrow::after { content: ""; width: 25px; height: 1px; background: currentColor }
@@ -257,13 +328,23 @@ footer a { color: var(--accent) }
   #illustration { padding: 25px 18px; margin-top: 30px }
   .stages { margin-top: 12px }
   .exhibit { margin-top: 12px }
-  .split, .stories { grid-template-columns: 1fr; gap: 32px }
+  .split, .stories, .history, .recognition, .service-intro { grid-template-columns: 1fr; gap: 32px }
+  .service-intro { gap: 18px }
+  .service-photos { grid-template-columns: 1fr 1fr; gap: 20px 14px }
+  .service-photos figure:nth-child(2) { grid-column: 1/-1; grid-row: 1 }
+  .service-photos figure:nth-child(2) img { aspect-ratio: 1.12; object-position: 50% 15% }
+  .service-photos figcaption { font-size: .92rem; line-height: 1.4 }
+  .service-intro > p, .history p, .stories p { font-size: 1rem }
+  .recognition { padding-top: 32px; margin-top: 32px }
+  .history .show-photo, .stories .show-photo { margin-bottom: 18px }
   .jump { display: none }
-  #experience h2 { margin-bottom: 0 }
   .photos li { width: 100% }
   .stories { margin-top: 32px }
   .email { font-size: min(8.1vw, 2.25rem) }
-  #contact.split { gap: 20px }
+  #contact { padding-top: 0; padding-bottom: 40px }
+  #contact > img { position: static; width: 100%; height: auto; mask-image: linear-gradient(black 54%, transparent) }
+  #contact .wrap > div { width: 100%; margin-top: -7vw }
+  #contact p { font-size: 1rem }
   .contact-links, .social { gap: 2px 16px; margin-top: 6px }
   .social { font-size: .88rem }
   .contact-links { font-size: .96rem }
@@ -281,7 +362,7 @@ footer a { color: var(--accent) }
 }
 @media (max-height: 480px) {
   dialog > img { height: calc(100dvh - 98px) }
-  .hero-inner { padding-block: 30px }
+  .hero-inner { padding-bottom: 30px }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn, #navigation a, .round { transition: color .15s, background-color .15s, border-color .15s }
@@ -289,13 +370,18 @@ footer a { color: var(--accent) }
 
 /* Keep the phone layout compact in landscape, including the stage controls. */
 @media (min-width: 600px) and (max-width: 700px) and (max-height: 480px) {
-  .hero-inner { grid-template-columns: 60% 40%; justify-items: start; text-align: left; gap: 0 }
-  .portrait { grid-column: 2; width: 75% }
+  .hero-inner { display: block; padding-block: 28px }
+  .portrait { position: absolute; width: 48%; height: 100% }
+  .portrait img { mask-image: linear-gradient(to right, transparent, black 36%) }
+  .portrait::after { display: block }
+  .intro { margin-top: 0; width: 55%; text-align: left }
+  .actions { justify-content: start }
+  .actions .btn { padding-inline: .75em; font-size: .88rem }
+  .hero-paging { top: auto; right: 3%; bottom: 14px }
   .intro .eyebrow { justify-content: start }
   .intro .eyebrow::after { display: none }
   .intro .lead { font-size: .95rem; margin: 0; max-width: 98% }
   h1 { font-size: 8.4vw }
-  #hero::before { height: 100%; width: 84%; left: 16% }
 }
 @media (max-width: 850px) {
   .stages:has(button) { margin-top: 22px }
@@ -306,15 +392,5 @@ footer a { color: var(--accent) }
 .stages button:focus-visible { outline-offset: 0; border-radius: 5px }
 #contact .email { font-weight: 400; gap: .3em }
 
-.experience-intro { align-self: start }
-.experience-intro figure { margin-top: 30px; max-width: 400px }
-.experience-intro img { aspect-ratio: 1.15; object-fit: cover; object-position: 50% 44%; border-radius: 12px }
-figcaption { margin-top: .65em; font-size: .875rem }
 .photos a[href*="/handshake-"] img, .photos a[href*="/princeton-"] img { object-position: 50% 57% }
-@media (min-width: 701px) and (min-height: 800px) {
-  .experience-intro { position: sticky; top: calc(var(--header) + 36px) }
-}
-@media (max-width: 700px) {
-  .experience-intro figure { max-width: none; margin-top: 22px }
-  .experience-intro img { aspect-ratio: 1.4; object-position: 50% 42% }
-}
+.photos a[href*="/sorting-"] img, .photos a[href*="/washing-"] img, .photos a[href*="/tie-dye-"] img { object-position: top }
