@@ -28,133 +28,105 @@ function updateLocation() {
   links.forEach(link => link.removeAttribute('aria-current'));
   links[current].setAttribute('aria-current', 'location');
 }
-// The original photograph, research summary and links work without the motion library.
-const hero = document.getElementById('hero');
-const portrait = hero.querySelector('.portrait');
-const heroPaging = hero.querySelector('.hero-paging');
-const photoLabel = hero.querySelector('.photo-label');
-const motion = window.gsap;
-const photoLink = hero.querySelector('.place');
-const firstPhoto = portrait.querySelector('img');
-const featured = [
-  {key:'reunion', src:firstPhoto.src, caption:photoLabel.textContent, alt:firstPhoto.alt},
-  {key:'park', src:'assets/photos/hussain-768.webp', caption:'Central Park, New York', alt:'Muhammad Hussain Rai in Central Park, New York'},
-  {key:'chemcon', src:'assets/photos/chemcon-800.webp', caption:'CHEMCON 25', alt:'Muhammad Hussain Rai at CHEMCON 25'},
-  {key:'concord', src:'assets/photos/talk-800.webp', caption:'Concord University', alt:'Muhammad Hussain Rai speaking about Pakistan at Concord University'}
-];
-let featuredIndex = 0;
-let loadingPhoto = false;
-let transition;
-let entrance;
 
-// Scroll at the browser's normal speed. Transform just the photo as the page leaves it.
+// One photograph per screen. Move the background independently from the text
+// without taking control of the visitor's wheel, touch or keyboard scrolling.
+const hero = document.getElementById('hero');
+const scenes = [hero, ...document.querySelectorAll('.chapter')].map(section => ({
+  section,
+  photo: section.querySelector('.portrait, .chapter-art'),
+  last: null
+}));
 let scheduled = false;
-let lastOffset = 0;
 function paintScroll() {
   scheduled = false;
-  const y = Math.max(0, scrollY);
-  const height = hero.offsetHeight;
-  header.classList.toggle('scrolled', y > 32);
+  const height = window.innerHeight;
+  const top = header.offsetHeight;
+  const frames = scenes.map(({section}) => section.getBoundingClientRect());
+  const still = reduced.matches;
+  header.classList.toggle('scrolled', scrollY > 32);
   updateLocation();
-  const offset = reduced.matches || y >= height || mobile.matches ? 0 : Math.round(y * .16);
-  if (offset !== lastOffset) {
-    portrait.style.transform = offset ? 'translate3d(0,' + offset + 'px,0)' : '';
-    lastOffset = offset;
-  }
+
+  scenes.forEach((scene, i) => {
+    const {top:y, bottom} = frames[i];
+    const origin = i === 0 ? 0 : top;
+    const distance = (y - origin) / Math.max(1, height - origin);
+    // Always settle to the original framing at the section link. Drop the
+    // compositing layer when the photo leaves the viewport.
+    const t = still || y >= height || bottom <= 0 || Math.abs(distance) < .001
+      ? 0 : Math.min(1, Math.max(-1, distance));
+    if (t === scene.last) return;
+    scene.last = t;
+    const zoom = 1 + (t > 0 ? .105 : .075) * Math.abs(t);
+    const drift = -t * (mobile.matches ? 5.5 : 8);
+    scene.photo.style.transform = t ? 'translate3d(0,' + drift + '%,0) scale(' + zoom + ')' : '';
+  });
 }
 function queueScroll() {
   if (!scheduled) requestAnimationFrame(paintScroll);
   scheduled = true;
 }
-window.addEventListener('scroll', queueScroll, {passive: true});
+window.addEventListener('scroll', queueScroll, {passive:true});
 window.addEventListener('resize', queueScroll);
+window.addEventListener('pageshow', queueScroll);
 paintScroll();
 
-if (motion && !reduced.matches && !location.hash && !scrollY) {
-  entrance = motion.timeline({defaults:{ease:'power3.out',clearProps:'transform,opacity,clipPath'}})
-    .from('.scene.reunion', {duration:1.55, scale:1.047, ease:'power2.out'}, 0)
-    .from('.intro .eyebrow', {duration:.68, opacity:.2, y:9}, 0)
-    .fromTo('h1 span', {yPercent:34, clipPath:'inset(-6% -10% 106% -10%)'},
-      {duration:.92, yPercent:0, clipPath:'inset(-6% -10% -10% -10%)', stagger:.09}, .025)
-    .from('.statement', {duration:.68, opacity:.3, y:13}, .17)
-    .from('.actions .icon', {duration:.7, x:-7, stagger:.05}, .19);
+let entrance;
+if (window.gsap && !reduced.matches && !scrollY && (!location.hash || location.hash === '#hero')) {
+  entrance = window.gsap.timeline({defaults:{ease:'power3.out', clearProps:'transform,opacity,clipPath'}})
+    .from('.scene.reunion', {duration:1.9, scale:1.065, ease:'power2.out'}, 0)
+    .from('.intro .eyebrow', {duration:.78, opacity:.14, x:-14}, .02)
+    .fromTo('h1 span', {yPercent:56, clipPath:'inset(-12% -10% 112% -10%)'},
+      {duration:1.06, yPercent:0, clipPath:'inset(-12% -10% -18% -10%)', stagger:.105}, .045)
+    .from('.statement', {duration:.88, opacity:.12, y:20}, .21)
+    .from('.actions .icon', {duration:.82, x:-8, stagger:.06}, .29)
+    .from('.hero-base', {duration:.9, opacity:.18, y:10}, .36);
 }
 
-// Hold the current frame until the new photo is decoded. Slide changes only happen on request.
-async function stepPhoto(direction) {
-  if (loadingPhoto) return;
-  loadingPhoto = true;
-  transition?.progress(1);
-  entrance?.progress(1);
-  const index = (featuredIndex + direction + featured.length) % featured.length;
-  const {key, src, caption, alt} = featured[index];
-  const image = key === 'reunion' ? firstPhoto.cloneNode() : new Image();
-  image.alt = alt;
-  if (key !== 'reunion') image.src = src;
-  const next = document.createElement('div');
-  next.className = 'scene ' + key;
-  next.append(image);
-  try {
-    await image.decode();
-  } catch {
-    photoLabel.textContent = 'Photo unavailable';
-    loadingPhoto = false;
-    return;
-  }
-  featuredIndex = index;
-  photoLabel.textContent = caption;
-  photoLink.href = src;
-  const previous = portrait.lastElementChild;
-  previous.setAttribute('aria-hidden', 'true');
-  portrait.append(next);
-  loadingPhoto = false;
-  if (motion && !reduced.matches) {
-    transition = motion.timeline({onComplete:() => previous.remove()})
-      .from(next, {duration:.76, opacity:0, ease:'power2.inOut', clearProps:'opacity'}, 0)
-      .from(next, {duration:1.08, scale:1.05, ease:'power3.out', clearProps:'transform'}, 0)
-      .from(photoLabel, {duration:.55, opacity:0, x:direction*10, ease:'power2.out', clearProps:'opacity,transform'}, 0);
-  } else previous.remove();
-}
-heroPaging.querySelectorAll('button').forEach(button => button.hidden = false);
-heroPaging.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (button) stepPhoto(button === heroPaging.lastElementChild ? 1 : -1);
-});
-heroPaging.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    stepPhoto(event.key === 'ArrowLeft' ? -1 : 1);
-  }
-});
-
-// Content is visible by default, including when scripting or animations fail.
+// No pre-hidden content. Text enters as its actual lines become visible,
+// independent of how much empty space a portrait needs above the copy.
 const reveals = new Set();
+function reveal(el, frames, duration, delay = 0) {
+  const a = el.animate(frames, {duration, delay, easing:'cubic-bezier(.2,.75,.16,1)', fill:'backwards'});
+  reveals.add(a);
+  a.onfinish = a.oncancel = () => reveals.delete(a);
+}
+function rise(el, delay, amount = 21) {
+  reveal(el,[{opacity:.1, transform:'translate3d(0,'+amount+'px,0)'},{opacity:1, transform:'none'}],820,delay);
+}
 if ('IntersectionObserver' in window && Element.prototype.animate) {
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(({target, isIntersecting}) => {
-      if (!isIntersecting) return;
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (reduced.matches || target.matches(':focus-within')) return;
-      const frame = target.matches('.campus');
-      const landscape = target.matches('.chapter-art');
-      const delay = Math.min(2, [...target.parentNode.children].indexOf(target)) * 65;
-      const keyframes = landscape
-        ? [{transform:'scale(1.04)'}, {transform:'none'}]
-        : frame
-        ? [{clipPath:'inset(0 0 24% 0)', opacity:.18}, {clipPath:'inset(0)', opacity:1}]
-        : [{transform:'translateY(32px)', opacity:.15}, {transform:'none', opacity:1}];
-      const a = target.animate(keyframes, {duration:landscape ? 1500 : frame ? 960 : 710, delay, easing:'cubic-bezier(.18,.77,.18,1)', fill:'backwards'});
-      reveals.add(a);
-      a.onfinish = a.oncancel = () => reveals.delete(a);
-    });
-  }, {threshold: .08});
-  document.querySelectorAll('.heading,.project,.explain,.exhibit,.chapter-art,.chapter-copy,.bio,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
+      if (reduced.matches || target.matches(':focus-within')) continue;
+      if (target.matches('.chapter h2')) {
+        const copy = target.closest('.chapter-copy');
+        reveal(copy.querySelector('.eyebrow'),
+          [{opacity:.1, transform:'translateX(-15px)'}, {opacity:1, transform:'none'}], 810);
+        [...target.children].forEach((line, index) => {
+          reveal(line, [
+            {opacity:.12, transform:'translateY(55%)', clipPath:'inset(-15% -10% 105% -10%)'},
+            {opacity:1, transform:'none', clipPath:'inset(-15% -10% -25% -10%)'}
+          ], 1080, 40 + index * 115);
+        });
+        rise(copy.querySelector('.reflection'), 220, 24);
+      } else if (target.matches('.skill-group')) {
+        rise(target.querySelector('h3'), 0, 12);
+        target.querySelectorAll('li').forEach((row, i) => rise(row, 42 + i * 48, 14));
+      } else if (target.matches('.campus')) {
+        reveal(target,[{clipPath:'inset(0 0 18% 0)', opacity:.25},{clipPath:'inset(0)', opacity:1}],980);
+      } else {
+        rise(target, Math.min(2, [...target.parentNode.children].indexOf(target)) * 60);
+      }
+    }
+  }, {threshold:.06});
+  document.querySelectorAll('.chapter h2,.skills-intro,.skill-group,.heading,.project,.explain,.exhibit,.bio,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
 }
 reduced.addEventListener('change', () => {
   if (reduced.matches) {
     reveals.forEach(a => a.cancel());
     entrance?.progress(1);
-    transition?.progress(1);
   }
   queueScroll();
 });
@@ -190,7 +162,7 @@ if (dialog.showModal) {
     }
   }
   // Story images open at their matching position in the complete gallery.
-  document.querySelectorAll('.photos a, .show-photo, .open-photo').forEach(link => link.addEventListener('click', event => {
+  document.querySelectorAll('.photos a, .show-photo, .chapter .open-photo').forEach(link => link.addEventListener('click', event => {
     const index = photos.findIndex(photo => photo.href === link.href);
     if (index < 0) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

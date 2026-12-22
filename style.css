@@ -89,7 +89,7 @@ nav.wrap {
   font: 400 2.35rem/1 Newsreader, Georgia, serif; letter-spacing: -.044em;
 }
 .logo span { color: var(--gold) }
-#navigation { display: flex; align-items: center; gap: clamp(16px,2.65vw,55px); margin: auto }
+#navigation { display: flex; align-items: center; gap: clamp(16px,2.15vw,46px); margin: auto }
 #navigation a, .quick-contact {
   display: flex; align-items: center; position: relative; min-height: 46px;
   font-size: clamp(.94rem,1.08vw,1.16rem); font-weight: 500; letter-spacing: -.01em;
@@ -118,38 +118,22 @@ nav.wrap {
   #navigation .nav-contact:hover { background: var(--gold); color: #102329; border-color: var(--gold) }
 }
 
-/* Featured photographs */
+/* Reunion portrait */
 #hero {
   color: #fffdf7; background: #0b1c21; isolation: isolate; overflow: clip; position: relative;
   min-height: 100vh; min-height: 100svh; display: grid;
   grid-template-rows: var(--header) 1fr var(--header);
 }
-.hero-art, .portrait, .scene, .scene::before, .scene::after {
+.hero-art, .portrait, .scene, .scene::after {
   position: absolute; inset: 0; pointer-events: none;
 }
 .hero-art { z-index: -1; overflow: hidden }
-.scene { background: #10272c; isolation: isolate; overflow: hidden; --photo-w: max(57%, 78svh) }
-.scene::before {
-  content: ""; z-index: -1; inset: -3%;
-  background: none no-repeat 0 0 / 255% auto;
-  transform: scaleX(-1); background-position: right top; filter: blur(3px);
-}
-.scene img {
-  height: 100%; width: var(--photo-w); max-width: none; position: absolute; right: 0;
-  object-fit: cover; object-position: 50% 31%;
-  mask-image: linear-gradient(90deg,transparent,#0003 9%,black 32%); filter: saturate(.93) sepia(.17);
-}
-.scene::after {
-  content: "";
-  background: linear-gradient(90deg,#06191ee6,#071c23bf 28%,#0719209f 46%,#0618250a 68%,transparent 80%),
-    linear-gradient(0deg,#04131df0,transparent 28%,transparent 75%,#030f1b99);
-}
-.scene.park::before { background-image: url(assets/photos/hussain-768.webp) }
-.scene.chemcon::before { background-image: url(assets/photos/chemcon-800.webp) }
-.scene.chemcon img,.scene.concord img { filter: saturate(.97) }
-.scene.chemcon img { object-position: 50% 25% }
-.scene.concord::before { background-image: url(assets/photos/talk-800.webp) }
-.scene.concord img { width: max(73%, 85svh); object-position: 68% 34%; mask-image: linear-gradient(90deg,transparent,black 44%) }
+.portrait { transform-origin: 73% 38% }
+.chapter-art { transform-origin: 50% 35% }
+#flight .chapter-art { transform-origin: 24% 38% }
+.scene { isolation: isolate; overflow: hidden }
+.scene img { max-width: none; position: absolute }
+.scene::after { content: "" }
 .hero-inner { grid-row: 2; display: flex; align-items: center; padding: 40px var(--edge) 20px }
 .intro { width: 100% }
 .intro .eyebrow {
@@ -176,22 +160,20 @@ h1 span + span { font-style: italic; letter-spacing: -.024em }
 .actions .icon { width: 1.22em; height: 1.22em }
 .actions .primary { background: var(--gold); color: #0b2025 }
 .actions .primary:hover { background: #ffda9f }
-.actions .cv, .hero-paging .round { color: white; background: #031e2514; border-color: #ffffff94 }
-.actions .cv:hover, .hero-paging .round:hover { background: white; border-color: white; color: var(--ink) }
+.actions .cv { color: white; background: #031e2514; border-color: #ffffff94 }
+.actions .cv:hover { background: white; border-color: white; color: var(--ink) }
 .hero-base {
   grid-row: 3; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; margin: 0 var(--edge); padding-bottom: 12px;
 }
-.scroll-hint, .hero-paging, .place { display: flex; align-items: center; gap: 12px; min-height: 44px }
+.scroll-hint, .place { display: flex; align-items: center; gap: 12px; min-height: 44px }
 .scroll-hint {
   font-size: .69rem; line-height: 1.2; text-transform: uppercase; font-weight: 550;
   letter-spacing: .17em; color: #fff;
 }
 .scroll-hint .icon { color: var(--gold); width: 21px; height: 26px }
-.place { gap: .55em; margin-right: 1em; font-size: .93rem; letter-spacing: -.01em }
+.place { gap: .55em; font-size: .93rem; letter-spacing: -.01em }
 .place .icon { width: 1.13em; color: var(--gold) }
-.hero-paging .round { width: 48px; height: 48px }
-.hero-paging .icon { stroke-width: 1.5 }
 #hero :focus-visible,#contact :focus-visible,.profile :focus-visible,
 .enhanced #site-nav:not(.scrolled):not(:has([aria-expanded=true])) :focus-visible { outline-color: white }
 
@@ -245,6 +227,66 @@ summary:hover { color: #092e28 }
 .rotate,.paging,dialog > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center }
 .flat { margin-left: 6px }
 
+/* Skills stay fully readable without scripts, including the scope of review work. */
+#skills {
+  background: linear-gradient(118deg, #edf5f5 0%, #f1f4f8 57%, #faf2ec 100%);
+  padding-block: clamp(56px,min(5.7vw,8svh),110px);
+}
+.skills-intro {
+  display: grid; grid-template-columns: 1fr .92fr; gap: var(--gap);
+  align-items: center; margin-bottom: clamp(34px,3.45vw,68px);
+}
+.skills-intro h2 em { color: var(--pine) }
+.skills-intro p { max-width: 35em; font-size: clamp(1rem,1.22vw,1.32rem); line-height: 1.5 }
+.skills-intro a { display: inline-block; min-height: 24px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; color: #0f5b53 }
+.skills-intro a:hover { color: #0c353e; text-decoration-thickness: 2px }
+.skill-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap) }
+.skill-group { --tone:#195d58; --tint:#d1e9e4; border-top: 1px solid var(--tone); padding-top: 1.35em }
+.skill-columns .skill-group:nth-child(2) { --tone:#284b88; --tint:#dce6f8 }
+.skill-columns .skill-group:nth-child(3) { --tone:#67437a; --tint:#eadef0 }
+.skill-columns .skill-group:nth-child(4) { --tone:#994821; --tint:#f8e3d4 }
+.skill-group h3 { font-size: clamp(1.65rem,2.13vw,2.45rem); color: var(--tone); margin-bottom: .6em }
+#skills ul { list-style: none; padding: 0 }
+#skills li {
+  display: flex; align-items: center; gap: .8em; font-weight: 530; line-height:1.33; letter-spacing: -.013em;
+  font-size: clamp(.96rem,1.12vw,1.18rem); color: #172e37; min-height: 3.8em; padding-block: .38em;
+}
+#skills li svg {
+  display: block; width: 2.58em; height: 2.58em; flex: none; padding: .45em;
+  color: var(--tone); background: var(--tint); border-radius: 50%; stroke-width: 1.55;
+}
+#skills li small { display: block; color: #405560; font-weight: 430; font-size: .88em; letter-spacing: 0; line-height: 1.35; margin-top: .12em }
+.languages { display: flex; align-items: center; gap: 2rem; border-color: #224c5836; margin-top: 1.8em; padding-top: 1.1em }
+.languages h3 { color: var(--ink); margin-bottom: 0 }
+.languages ul { display: flex; gap: 1.5rem }
+.languages .text-link { margin: 0 0 0 auto }
+#skills .languages li { min-height: 0 }
+#skills .languages svg { width: 2em; height: 2em; padding: .25em; background: transparent }
+@media (min-width: 1091px) and (max-height:840px) {
+  #skills li { min-height: 3.58em }
+  .skills-intro { margin-bottom: 32px }
+}
+@media (max-width: 1090px) {
+  .skill-columns { grid-template-columns: 1fr 1fr; gap: 2.5rem 6vw }
+  .skills-intro { grid-template-columns: .9fr 1fr }
+  .languages { gap: 1em }
+}
+@media (max-width: 760px) {
+  .skills-intro { display: block }
+  .skills-intro p { margin-top: 1rem }
+  .languages { flex-wrap: wrap; gap: .75em 1.5em }
+  .languages .text-link { margin: 0 }
+}
+@media (max-width: 640px) {
+  .skill-columns { grid-template-columns: 1fr; gap: 2.2em }
+  .skill-group { padding-top: 1.12rem }
+  .skill-group h3 { margin-bottom: .36em; font-size: 1.8rem }
+  #skills li { min-height: 3.35em; font-size: 1rem }
+  .languages { display: block; margin-top: 2.2em }
+  .languages ul { flex-wrap: wrap; gap: 0 1em }
+  .languages .text-link { margin-top: .65em }
+}
+
 /* People, teaching and campus life */
 .split { display: grid; grid-template-columns: 44% 1fr; gap: 9%; align-items: center }
 .campus img { aspect-ratio: .91; object-position: 50% 45% }
@@ -253,8 +295,7 @@ summary:hover { color: #092e28 }
 .date { display: block; margin-bottom: .6rem; letter-spacing: .07em }
 .degree h4 { margin-bottom: 4px; font-size: 1.14rem }
 .degree details p { padding-bottom: 12px }
-#skills { margin-top: 36px }
-#skills h3,.history h3,.stories h3,.recognition h3 { margin-bottom: .5em }
+.history h3,.stories h3,.recognition h3 { margin-bottom: .5em }
 figcaption { margin-top: .65em; font-size: .91rem }
 .show-photo { display: block; border-radius: 5px; cursor: zoom-in; overflow: clip }
 .show-photo img { width: 100%; object-fit: cover }
@@ -330,7 +371,7 @@ footer a { color: var(--accent) }
 
 @media (max-width: 1100px) {
   :root { --edge: 4.5vw }
-  #navigation { gap: 1.9vw }
+  #navigation { gap: 1.55vw }
   .split,.recognition,.service-intro { gap: 6% }
   .jump { column-gap: 14px }
   .jump a { font-size: .92rem }
@@ -443,19 +484,11 @@ footer a { color: var(--accent) }
   .statement { max-width: min(46vw,25em); font-size: 1.045rem }
   .intro .eyebrow { font-size: .7rem }
 }
-@media (min-width:560px) and (max-aspect-ratio: 13/10) {
-  .scene { --photo-w: 62% }
-  .scene img { object-position: 32% 25% }
-  .scene.concord img { object-position: 76% 30% }
-  .scene::after { background: linear-gradient(90deg,#071b21ed,#071c23ce 37%,transparent 69%),linear-gradient(0deg,#04131dce,transparent 45%,transparent 70%,#030f1b99) }
-}
 @media (max-width:850px) {
   .actions { gap: 10px }
   .actions .btn { font-size: .9rem; min-height: 46px; padding-inline: 1em }
   .statement { font-size: 1rem }
-  .place { font-size: .84rem; margin-right: .4em }
-  .hero-paging { gap: 8px }
-  .hero-paging .round { width: 44px; height: 44px; min-height: 44px }
+  .place { font-size: .84rem }
 }
 @media (min-width:560px) and (max-width: 700px) {
   h1 { font-size: 8.6vw }
@@ -468,20 +501,9 @@ footer a { color: var(--accent) }
   /* The space above the copy sets the crop so the eyes always clear the title. */
   #hero { grid-template-rows: var(--header) minmax(26svh,1fr) auto clamp(74px,10.7svh,110px) }
   .hero-art { grid-row: 1/3; container-type: size; overflow: visible }
-  .portrait { height: 100svh }
+  .portrait { height: 100svh; transform-origin: 50% 35% }
   .hero-inner { grid-row: 3 }
   .hero-base { grid-row: 4 }
-  .scene { background: #0a1a22 }
-  .scene::before { display: none }
-  .scene img, .scene.chemcon img, .scene.concord img {
-    object-fit: contain; object-position: 50% 0%; left: 50%; transform: translateX(-50%);
-    height: 100svh; width: max(100%, 64svh); mask-image: linear-gradient(black 38%, transparent 70%);
-    top: min(0px, max(calc(96cqh - 73.6vw), calc(var(--header) - 23vw)));
-    width: max(100%, 128cqh); mask-image: linear-gradient(black 82cqh, transparent 154cqh);
-  }
-  .scene.concord img { width: max(100%, 155cqh); left: max(35%, min(50%, calc(100vw - 77.5cqh))); top: 0 }
-  .scene.chemcon img { width: max(100%, 177cqh); left: 50%; top: 0 }
-  .scene::after { background: linear-gradient(180deg,#04151ae0 0,transparent calc(var(--header) + 72px),transparent 73cqh,#06141c8a 100cqh,#071923d9 130cqh,#081822 155cqh) }
   .hero-inner { align-items: flex-end; padding-block: 0 clamp(12px,2.8svh,30px) }
   h1 { font-size: min(16vw,8.95svh,6.2rem); line-height: .94 }
   .intro .eyebrow { color:#ffd999; text-shadow:0 1px 4px #08111d; font-size: clamp(.62rem,2.54vw,.82rem); gap: 1em; margin: 0 0 clamp(15px,2.45svh,26px); letter-spacing: .17em }
@@ -489,9 +511,7 @@ footer a { color: var(--accent) }
   .actions { flex-wrap: nowrap; margin-top: clamp(18px,3svh,34px) }
   .actions .btn { min-height: 50px; padding-inline: 1.25em; font-size: clamp(.88rem,3.6vw,1.06rem); gap: .85em }
   .hero-base { padding: 0; border-top: 1px solid #ffffff38 }
-  .hero-paging { width: 100% }
-  .place { margin-right: auto }
-  .scroll-hint { display: none }
+  .scroll-hint { font-size: .56rem; gap: .55em; letter-spacing: .12em }
 
 }
 @media (max-width: 440px) {
@@ -510,10 +530,8 @@ footer a { color: var(--accent) }
 }
 @media (max-width:449px) and (max-height:550px), (max-width:559px) and (min-height:466px) and (max-height:550px) {
   #hero { grid-template-rows: var(--header) minmax(145px,1fr) auto 0 }
-  .hero-base { position: absolute; grid-row: auto; inset: calc(var(--header) + 54px) 12px auto; margin: 0; border: 0 }
-  .hero-paging { justify-content: space-between }
-  .hero-paging .round { background: #0c202ca6 }
-  .place { display: none }
+  .hero-base { position: absolute; grid-row: auto; inset: calc(var(--header) + 8px) 12px auto; margin: 0; border: 0 }
+  .scroll-hint { display: none }
   .intro .eyebrow { margin-bottom: 9px }
   .actions { margin-top: 12px }
   .hero-inner { padding-bottom: 14px }
@@ -534,15 +552,13 @@ footer a { color: var(--accent) }
   .actions { margin-top: 15px; gap: 10px }
   .actions .btn { min-height: 44px; font-size: .82rem; gap: .6em; padding: .65em 1em }
   .hero-base { padding: 0 }
-  .hero-paging .round { width: 44px; min-height: 44px; height: 44px }
   .scroll-hint { font-size: .58rem }
   .place { font-size: .75rem }
-  .scene.park img { object-position: 50% 21% }
 }
 @media (min-width:450px) and (max-height:465px) {
   #hero { grid-template-rows: var(--header) 1fr }
   .hero-base { position: absolute; right: var(--edge); bottom: 12px; margin: 0 }
-  .scroll-hint, .place { display: none }
+  .scroll-hint { display: none }
   .hero-inner { padding-block: 9px }
   .actions { margin-top: 12px }
   .statement { font-size: .86rem }
@@ -554,8 +570,7 @@ footer a { color: var(--accent) }
   #navigation a::after,.nav-toggle span,.btn .icon,.text-link .icon,.model-link .icon,.round .icon,.nav-contact .icon,.scroll-hint .icon { transition: transform .55s var(--ease) }
   .cv:hover .icon,.text-link:hover .icon,.scroll-hint:hover .icon { transform: translateY(4px) }
   .nav-contact:hover .icon { transform: translate(3px,-3px) }
-  .hero-paging .round:first-of-type:hover .icon { transform: translateX(-4px) }
-  .actions .primary:hover .icon,.hero-paging .round:last-of-type:hover .icon,.model-link:hover .icon:last-child { transform: translateX(4px) }
+  .actions .primary:hover .icon,.model-link:hover .icon:last-child { transform: translateX(4px) }
   .show-photo img,.sample img { transition: transform 1s var(--ease) }
   .show-photo:hover img,.project:hover .sample img { transform: scale(1.055) }
   :root.follow-anchor { scroll-behavior: smooth }
@@ -575,7 +590,6 @@ footer a { color: var(--accent) }
   background: radial-gradient(ellipse at 67% 18%,#5667a2,transparent 67%),
     radial-gradient(ellipse at 43% 84%, #693c47,transparent 69%), #121f3b;
 }
-.scene.reunion::before { display: none }
 .scene.reunion img {
   width: max(115vw, 175svh); height: 100%; object-fit: cover; object-position: 50% 50%;
   left: 74%; right: auto; top: 0; transform: translateX(-35.4%); filter: none;
@@ -606,7 +620,7 @@ footer a { color: var(--accent) }
 .chapter :focus-visible { outline-color: white }
 .chapter .eyebrow { color: #ffcf85; margin-bottom: 1.5em; font-weight: 600; letter-spacing:.16em; font-size:clamp(.7rem,.86vw,.96rem) }
 .chapter h2 { color: inherit; letter-spacing: -.045em; font-size: clamp(3.5rem,min(6.3vw,10svh),8.8rem); line-height:.97 }
-.chapter h2 em { display: block; font-weight: 400 }
+.chapter h2 span, .chapter h2 em { display: block; font-weight: 400 }
 .reflection { font-size:clamp(1.04rem,min(1.47vw,2.6svh),1.65rem); font-weight: 440; line-height: 1.53; letter-spacing: -.008em }
 .profile .chapter-copy {
   display: grid; grid-template-columns: 1fr 1fr; align-items: end; width: 100%; gap: 4vw;
@@ -705,7 +719,7 @@ dialog .original .icon { width: 1em }
 }
 @media (min-width:450px) and (max-height:465px) {
   .scene.reunion img { object-position: 50% 31% }
-  .hero-paging .place { display: flex; justify-content: center; margin: 0 }
+  .hero-base .place { justify-content: center }
   .place { width: 44px; background: #0c192a8c; border: 1px solid #ffffff94; border-radius: 50% }
   .place .photo-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
 }
@@ -718,8 +732,8 @@ dialog .original .icon { width: 1em }
   .chapter .eyebrow { margin-right: 1.8em; line-height: 1.4 }
 }
 @media (max-width:449px) and (max-height:550px), (max-width:559px) and (min-height:466px) and (max-height:550px) {
-  .hero-paging .place { display:flex; position:absolute; top:-50px; right:0; margin:0; width:44px; justify-content:center; border-radius:50%; background:#0c192aaf }
-  .hero-paging .place .photo-label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .hero-base .place { position:absolute; top:0; right:0; margin:0; width:44px; justify-content:center; border-radius:50%; background:#0c192aaf }
+  .hero-base .place .photo-label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
 }
 @media (max-height:550px) and (max-aspect-ratio:1/1) {
   .chapter .chapter-art img, #flight img { height: min(100%, 97vw); object-position: center top }
@@ -732,8 +746,6 @@ dialog .original .icon { width: 1em }
 
 @media (min-width:450px) and (max-width:559px) and (max-height:465px) {
   :root { --edge: 15px }
-  .hero-paging { gap: 5px }
-  .hero-paging .round { background: #0c192a82 }
   .actions .btn { padding-inline: .7em; gap: .48em }
   .statement { max-width: 56vw }
   .scene.reunion img { left: 77% }
