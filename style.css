@@ -379,6 +379,29 @@ figcaption { margin-top: .65em; font-size: .91rem }
   #celebrations .eyebrow::before { width: 1.5em }
 }
 
+#crossnet {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  background: #fff3d9; margin-top: clamp(12px, 2vw, 40px); border-radius: 5px;
+  scroll-margin-top: 20px;
+}
+#crossnet .show-photo { position: relative; margin: 0 }
+#crossnet .show-photo img { aspect-ratio: 3264/2448; transform: none }
+#crossnet .show-photo span {
+  position: absolute; bottom: 12px; right: 12px; display: flex; align-items: center; gap: .65em;
+  font-size: .85rem; font-weight: 500; color: white; background: #112f2fee;
+  border-radius: 32px; padding: .65em 1em;
+}
+#crossnet .show-photo:is(:hover,:focus-visible) span { background: var(--pine); text-decoration: underline; text-underline-offset: 3px }
+#crossnet > div { padding: clamp(24px, 3.2vw, 58px) }
+#crossnet h3 { font-size: clamp(2.1rem, 3.75vw, 4rem); line-height: 1.04 }
+#crossnet em { color: var(--pine) }
+#crossnet .eyebrow { margin-bottom: 1.4em }
+#crossnet p { font-size: clamp(1rem, 1.15vw, 1.2rem); max-width: 32em }
+@media (max-width: 760px) {
+  #crossnet { grid-template-columns: 1fr; margin-top: 0 }
+  #crossnet .show-photo span { font-size: .78rem; bottom: 8px; right: 8px }
+}
+
 /* Horizontal archive and full image viewer. */
 #gallery { background: var(--mist) }
 .photos {
@@ -391,6 +414,7 @@ figcaption { margin-top: .65em; font-size: .91rem }
 .photos a:hover { color: var(--accent) }
 .photos a:focus-visible { outline-offset: 2px }
 .photos img { width: 100%; aspect-ratio: 1.26; object-fit: cover; object-position: 50% 38%; border-radius: 5px; background: #dde6fa; margin-bottom: .7rem }
+.photos a[href*="/crossnet-"] img { object-fit: contain; background: var(--mist) }
 .photos a[href*="/handshake-"] img, .photos a[href*="/princeton-"] img { object-position: 50% 57% }
 .photos a[href*="/sorting-"] img, .photos a[href*="/washing-"] img, .photos a[href*="/tie-dye-"] img { object-position: top }
 dialog { width: min(1100px, 100% - 28px); padding: 0; background: #041331; border: 0; color: #fff; border-radius: 6px }
