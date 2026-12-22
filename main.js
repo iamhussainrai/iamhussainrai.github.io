@@ -34,10 +34,13 @@ const portrait = hero.querySelector('.portrait');
 const heroPaging = hero.querySelector('.hero-paging');
 const photoLabel = hero.querySelector('.photo-label');
 const motion = window.gsap;
+const photoLink = hero.querySelector('.place');
+const firstPhoto = portrait.querySelector('img');
 const featured = [
-  {key:'park', src:'hussain-768', caption:photoLabel.textContent, alt:portrait.querySelector('img').alt},
-  {key:'chemcon', src:'chemcon-800', caption:'CHEMCON 25', alt:'Muhammad Hussain Rai at CHEMCON 25'},
-  {key:'concord', src:'talk-800', caption:'Concord University', alt:'Muhammad Hussain Rai speaking about Pakistan at Concord University'}
+  {key:'reunion', src:firstPhoto.src, caption:photoLabel.textContent, alt:firstPhoto.alt},
+  {key:'park', src:'assets/photos/hussain-768.webp', caption:'Central Park, New York', alt:'Muhammad Hussain Rai in Central Park, New York'},
+  {key:'chemcon', src:'assets/photos/chemcon-800.webp', caption:'CHEMCON 25', alt:'Muhammad Hussain Rai at CHEMCON 25'},
+  {key:'concord', src:'assets/photos/talk-800.webp', caption:'Concord University', alt:'Muhammad Hussain Rai speaking about Pakistan at Concord University'}
 ];
 let featuredIndex = 0;
 let loadingPhoto = false;
@@ -69,7 +72,7 @@ paintScroll();
 
 if (motion && !reduced.matches && !location.hash && !scrollY) {
   entrance = motion.timeline({defaults:{ease:'power3.out',clearProps:'transform,opacity,clipPath'}})
-    .from('.scene.park', {duration:1.55, scale:1.047, ease:'power2.out'}, 0)
+    .from('.scene.reunion', {duration:1.55, scale:1.047, ease:'power2.out'}, 0)
     .from('.intro .eyebrow', {duration:.68, opacity:.2, y:9}, 0)
     .fromTo('h1 span', {yPercent:34, clipPath:'inset(-6% -10% 106% -10%)'},
       {duration:.92, yPercent:0, clipPath:'inset(-6% -10% -10% -10%)', stagger:.09}, .025)
@@ -85,9 +88,9 @@ async function stepPhoto(direction) {
   entrance?.progress(1);
   const index = (featuredIndex + direction + featured.length) % featured.length;
   const {key, src, caption, alt} = featured[index];
-  const image = new Image();
+  const image = key === 'reunion' ? firstPhoto.cloneNode() : new Image();
   image.alt = alt;
-  image.src = 'assets/photos/' + src + '.webp';
+  if (key !== 'reunion') image.src = src;
   const next = document.createElement('div');
   next.className = 'scene ' + key;
   next.append(image);
@@ -100,6 +103,7 @@ async function stepPhoto(direction) {
   }
   featuredIndex = index;
   photoLabel.textContent = caption;
+  photoLink.href = src;
   const previous = portrait.lastElementChild;
   previous.setAttribute('aria-hidden', 'true');
   portrait.append(next);
@@ -111,7 +115,7 @@ async function stepPhoto(direction) {
       .from(photoLabel, {duration:.55, opacity:0, x:direction*10, ease:'power2.out', clearProps:'opacity,transform'}, 0);
   } else previous.remove();
 }
-heroPaging.hidden = false;
+heroPaging.querySelectorAll('button').forEach(button => button.hidden = false);
 heroPaging.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button) stepPhoto(button === heroPaging.lastElementChild ? 1 : -1);
@@ -131,17 +135,20 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       if (!isIntersecting) return;
       observer.unobserve(target);
       if (reduced.matches || target.matches(':focus-within')) return;
-      const frame = target.matches('.about-photo,.campus');
+      const frame = target.matches('.campus');
+      const landscape = target.matches('.chapter-art');
       const delay = Math.min(2, [...target.parentNode.children].indexOf(target)) * 65;
-      const keyframes = frame
+      const keyframes = landscape
+        ? [{transform:'scale(1.04)'}, {transform:'none'}]
+        : frame
         ? [{clipPath:'inset(0 0 24% 0)', opacity:.18}, {clipPath:'inset(0)', opacity:1}]
         : [{transform:'translateY(32px)', opacity:.15}, {transform:'none', opacity:1}];
-      const a = target.animate(keyframes, {duration:frame ? 960 : 710, delay, easing:'cubic-bezier(.18,.77,.18,1)', fill:'backwards'});
+      const a = target.animate(keyframes, {duration:landscape ? 1500 : frame ? 960 : 710, delay, easing:'cubic-bezier(.18,.77,.18,1)', fill:'backwards'});
       reveals.add(a);
       a.onfinish = a.oncancel = () => reveals.delete(a);
     });
   }, {threshold: .08});
-  document.querySelectorAll('.heading,.project,.explain,.exhibit,.profile-copy,.about-photo,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
+  document.querySelectorAll('.heading,.project,.explain,.exhibit,.chapter-art,.chapter-copy,.bio,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
 }
 reduced.addEventListener('change', () => {
   if (reduced.matches) {
@@ -177,12 +184,13 @@ if (dialog.showModal) {
     dialog.querySelector('span').textContent = (active + 1) + ' / ' + photos.length + ' · ' + photo.textContent.trim();
     const full = dialog.querySelector('img');
     full.src = photo.href;
+    dialog.querySelector('.original').href = photo.href;
     if (!reduced.matches && full.animate) {
       full.animate([{opacity:.25, transform:'scale(.985)'}, {opacity:1, transform:'none'}], {duration:360, easing:'ease-out'});
     }
   }
   // Story images open at their matching position in the complete gallery.
-  document.querySelectorAll('.photos a, .show-photo').forEach(link => link.addEventListener('click', event => {
+  document.querySelectorAll('.photos a, .show-photo, .open-photo').forEach(link => link.addEventListener('click', event => {
     const index = photos.findIndex(photo => photo.href === link.href);
     if (index < 0) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
