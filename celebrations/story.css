@@ -14,17 +14,27 @@
 .masthead a:not(.btn,.logo):hover { text-decoration: underline; text-underline-offset: .35em }
 .masthead .icon { width: 1.1em }
 
-.cover { background: var(--ink); color: #fffefa }
-.lead {
-  margin-inline: var(--edge); padding-block: clamp(52px, 6vw, 112px);
-  position: relative;
+.cover {
+  display: grid; grid-template-columns: 46% 54%; align-items: center;
+  background: var(--ink); color: #fffefa; position: relative;
 }
+.lead { padding: 4vw 2vw 4vw var(--edge) }
+.classmates { display: block; position: relative; cursor: zoom-in }
+.classmates:focus-visible { outline-offset: -5px }
+.classmates:is(:focus-visible,:hover) figcaption { text-decoration: underline; text-underline-offset: .25em }
+.classmates img { width: 100%; height: auto }
+.classmates figcaption {
+  color: var(--ink); position: absolute; top: 100%; right: 0; left: 0;
+  display: flex; gap: .75em; justify-content: space-between; align-items: center;
+  font-size: clamp(.84rem, 1.1vw, 1.05rem); margin: 0; padding: 12px var(--edge) 12px 0; min-height: 44px;
+}
+.classmates .icon { color: var(--accent) }
 .lead .eyebrow, h1 em { color: var(--gold) }
 .lead .eyebrow { margin-bottom: clamp(22px, 2.5vw, 46px) }
-.lead h1 { font-size: min(7.2vw, 8.5rem); line-height: 1.045; letter-spacing: -.045em; text-wrap: wrap }
+.lead h1 { font-size: min(6.9vw, 8.5rem); line-height: 1.045; letter-spacing: -.045em; text-wrap: wrap }
 .lead h1 em { display: block }
 .postmark {
-  position: absolute; width: clamp(90px, 10vw, 164px); right: 0; bottom: 0;
+  position: absolute; width: clamp(90px, 10vw, 164px); left: var(--edge); bottom: 0;
   transform: translateY(40%) rotate(-12deg);
 }
 #story { max-width: 1370px }
@@ -49,9 +59,13 @@ footer { border-top: 1px solid var(--line) }
   .masthead .logo { margin-right: 0 }
   .passage { grid-template-columns: 1fr; padding-block: 54px; gap: 16px }
   .postmark { width: clamp(70px, 14vw, 92px) }
-  .lead { padding-block: 48px 52px }
+  .cover { grid-template-columns: 1fr }
+  .lead { padding: 34px var(--edge) 24px }
+  .postmark { display: none }
+  .classmates figcaption { padding-inline: var(--edge); position: static; color: #fffefa }
+  .classmates .icon { color: var(--gold) }
   .lead .eyebrow { margin-bottom: 24px }
-  .lead h1 { font-size: min(15.4vw, 5.35rem); text-wrap: balance }
+  .lead h1 { font-size: min(14vw, 5.35rem); text-wrap: balance }
   .passage h2 { max-width: none; font-size: clamp(2.5rem, 9vw, 3.6rem) }
   .passage .eyebrow { margin-bottom: 14px }
 }

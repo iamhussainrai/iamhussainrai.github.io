@@ -332,9 +332,10 @@ figcaption { margin-top: .65em; font-size: .91rem }
 #celebrations a {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center;
   color: #fffefa; background: var(--ink); border-radius: 5px; overflow: clip;
-  gap: 5%; padding: clamp(24px, 3.4vw, 60px);
 }
-#celebrations h3 { margin: 0; font-size: clamp(2.1rem, 3.75vw, 4rem); line-height: 1.02; color: inherit }
+#celebrations a > div { padding: clamp(24px, 3.4vw, 60px) }
+#celebrations img { width: 100%; height: auto; aspect-ratio: auto }
+#celebrations h3 { margin: 0 0 .45em; font-size: clamp(2.1rem, 3.75vw, 4rem); line-height: 1.02; color: inherit }
 #celebrations :is(em,.eyebrow), #read-story { color: var(--gold) }
 #celebrations .eyebrow { font-size: clamp(.67rem, .86vw, .88rem); margin-bottom: 1.5em }
 #celebrations p { font-size: clamp(1rem, 1.18vw, 1.24rem); max-width: 30em }
@@ -345,7 +346,8 @@ figcaption { margin-top: .65em; font-size: .91rem }
   #celebrations a:hover .icon { transform: translateX(5px) }
 }
 @media (max-width: 700px) {
-  #celebrations a { grid-template-columns: 1fr; gap: 18px }
+  #celebrations a { grid-template-columns: 1fr }
+  #celebrations img { grid-row: 1 }
   #celebrations .eyebrow { letter-spacing: .07em }
   #celebrations .eyebrow::before { width: 1.5em }
 }
