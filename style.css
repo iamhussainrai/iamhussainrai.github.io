@@ -328,6 +328,30 @@ figcaption { margin-top: .65em; font-size: .91rem }
 .stories img { aspect-ratio: 1.6; object-position: center 30% }
 .stories #interview img { aspect-ratio: 16/9; margin-block: 3.125% }
 
+#celebrations { grid-column: 1 / -1; margin-bottom: 1vw; scroll-margin-top: 20px }
+#celebrations a {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  color: #fffefa; background: var(--ink); border-radius: 5px; overflow: clip;
+}
+#celebrations a > div { padding: clamp(24px, 3.4vw, 60px) }
+#celebrations h3 { font-size: clamp(2.1rem, 3.75vw, 4rem); line-height: 1.02; color: inherit }
+#celebrations :is(em,.eyebrow), #read-story { color: var(--gold) }
+#celebrations .eyebrow { font-size: clamp(.67rem, .86vw, .88rem); margin-bottom: 1.5em }
+#celebrations p { font-size: clamp(1rem, 1.18vw, 1.24rem); max-width: 30em }
+#celebrations img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; aspect-ratio: auto }
+#read-story { display: inline-flex; align-items: center; gap: 1em; margin-top: 1.4em; font-weight: 550 }
+#celebrations a:is(:hover,:focus-visible) #read-story { text-decoration: underline; text-underline-offset: .3em }
+@media (prefers-reduced-motion: no-preference) {
+  #read-story .icon { transition: transform .5s var(--ease) }
+  #celebrations a:hover .icon { transform: translateX(5px) }
+}
+@media (max-width: 700px) {
+  #celebrations a { grid-template-columns: 1fr }
+  #celebrations img { grid-row: 1; height: auto }
+  #celebrations .eyebrow { letter-spacing: .07em }
+  #celebrations .eyebrow::before { width: 1.5em }
+}
+
 /* Horizontal archive and full image viewer. */
 #gallery { background: var(--mist) }
 .photos {
@@ -409,7 +433,7 @@ footer a { color: var(--accent) }
   [aria-expanded=true] span:last-child { transform: translateY(-4.25px) rotate(-45deg) }
   #site-nav #navigation .nav-contact { color: var(--ink); background: none; padding-inline: 0; border: none; border-radius: 0 }
   #navigation { flex-wrap: wrap; width: 100%; justify-content: space-around; gap: 0 14px; order: 4; padding: 0 }
-  :root:not(.enhanced) nav { padding-block: 10px 6px; gap: 0 }
+  :root:not(.enhanced) #site-nav nav { padding-block: 10px 6px; gap: 0 }
   .enhanced #navigation {
     flex-direction: column; align-items: stretch; flex-wrap: nowrap; justify-content: start;
     position: absolute; top: 100%; right: calc(-1 * var(--edge)); padding: 6px var(--edge) 16px;
