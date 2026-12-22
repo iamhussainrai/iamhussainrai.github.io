@@ -8,9 +8,8 @@
   <meta property="og:title" content="Muhammad Hussain Rai — Chemistry Researcher">
   <meta property="og:description" content="Sustainable materials chemistry, water treatment and green nanotechnology.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#071938">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="main.js"></script>
@@ -19,7 +18,7 @@
   <a class="skip" href="#research">Skip to research</a>
   <header id="site-nav">
     <nav class="wrap" aria-label="Main">
-      <a class="logo" href="#hero" aria-label="MHR. Muhammad Hussain Rai, home">MHR<span>.</span></a>
+      <a class="logo" href="#hero" aria-label="MHR. Muhammad Hussain Rai, home"><svg viewBox="0 0 44 28" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 23 13 5l9 18L31 5l9 18M12 23l5-10m10 10 5-10"/></g></svg>MHR</a>
       <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
         <span class="sr-only">Menu</span><span></span><span></span>
       </button>
@@ -30,9 +29,9 @@
         <a href="#experience">Experience</a>
         <a href="#bonner">Service</a>
         <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-contact">Contact <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </div>
-      <a class="btn cv" href="assets/muhammad-hussain-rai-cv.pdf" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> Download CV</a>
+      <a class="btn cv" aria-label="Download CV" href="assets/muhammad-hussain-rai-cv.pdf" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> CV</a>
     </nav>
   </header>
   <script>
@@ -87,36 +86,81 @@
     }
   </script>
   <main>
-    <section id="hero" aria-labelledby="name">
-      <div class="wrap hero-inner">
-        <div class="intro">
-          <p class="eyebrow">Chemistry researcher</p>
-          <h1 id="name">Muhammad<br>Hussain <em>Rai</em></h1>
-          <p class="lead">I study sustainable materials for water treatment, with a focus on solar desalination, carbon adsorbents, and green nanotechnology.</p>
-          <div class="actions">
-            <a class="btn primary" href="#research">View research <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-            <a class="btn" href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.4"/><path d="m3 6 9 7 9-7"/></svg> Get in touch</a>
+    <div class="opening" id="hero">
+      <section class="hero-screen" aria-labelledby="name">
+        <div class="hero-film" aria-hidden="true">
+          <picture>
+            <source media="(max-width:700px) and (min-height:501px)" srcset="assets/mobile.webp">
+            <img src="assets/droplet.webp" alt="" width="1600" height="900" fetchpriority="high" loading="eager">
+          </picture>
+          <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+        </div>
+        <div class="hero-inner">
+          <div class="intro">
+            <p class="eyebrow"><span class="spark"></span>Chemistry researcher<span class="specialty">Water treatment</span></p>
+            <h1 id="name"><span>Muhammad</span> <span>Hussain Rai</span></h1>
+          </div>
+          <div class="hero-tools">
+            <button class="playback" hidden type="button" aria-label="Pause animation">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" opacity=".45"/>
+                <circle class="progress" cx="22" cy="22" r="20" fill="none" stroke="currentColor" pathLength="1" stroke-dasharray="1" transform="rotate(-90 22 22)"/>
+                <path class="pause" d="M19 16v12m6-12v12" stroke="currentColor" stroke-width="2.5"/>
+                <path class="play" d="M18 15.5 29 22l-11 6.5z" fill="currentColor"/>
+              </svg>
+            </button>
+            <div class="actions">
+              <a class="tile" href="#about"><span><img src="assets/photos/hussain-400.webp" alt="" width="36" height="36" fetchpriority="high">About me</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19h14V5"/></svg></a>
+              <a class="tile primary" href="#research">View research <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            </div>
           </div>
         </div>
-        <div class="portrait">
-          <img src="assets/photos/hussain-768.webp" srcset="assets/photos/hussain-400.webp 400w, assets/photos/hussain-768.webp 768w" sizes="(max-width: 700px) 100vw, 54vw" width="769" height="900" fetchpriority="high" loading="eager" alt="Muhammad Hussain Rai in Central Park">
-        </div>
-        <div class="hero-paging" role="group" aria-label="Featured photos" hidden>
-          <span class="photo-label" aria-live="polite" aria-atomic="true">Central Park, New York</span>
-          <button class="round" aria-label="Previous featured photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
-          <button class="round" aria-label="Next featured photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="research" class="section wrap" aria-labelledby="work-title">
-      <div class="heading">
+      <section id="focus" aria-labelledby="focus-title">
+        <div class="surface" aria-hidden="true">
+          <svg class="waterline" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="film" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#f3fcff"/><stop offset=".035" stop-color="#639eff"/>
+                <stop offset=".1" stop-color="#2144a7"/><stop offset=".26" stop-color="#082888"/>
+                <stop offset=".7" stop-color="#103fc3"/><stop offset="1" stop-color="#103fc3"/>
+              </linearGradient>
+              <linearGradient id="glint">
+                <stop stop-color="#234aa9"/><stop offset=".18" stop-color="#8dc9ff"/>
+                <stop offset=".29" stop-color="#052072"/><stop offset=".55" stop-color="#e6f9ff"/>
+                <stop offset=".78" stop-color="#1759dc"/><stop offset=".94" stop-color="#aad9ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 85 Q200 122 400 73T800 52T1200 90T1600 50V202H0Z" fill="url(#film)"/>
+            <path d="M0 85 Q200 122 400 73T800 52T1200 90T1600 50L1600 69 Q1400 126 1200 105T800 98T400 89T0 94Z" fill="url(#glint)" opacity=".82"/>
+            <path d="M0 85 Q200 122 400 73T800 52T1200 90T1600 50" stroke="#ddf7ff" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="lab-frame">
+          <img class="lab" src="assets/pipette.webp" width="1672" height="941" alt="" loading="lazy">
+        </div>
+        <div class="aperture" aria-hidden="true">
+          <div class="orbit"><i></i><i></i><i></i></div>
+          <div class="scale"></div>
+        </div>
+        <div class="wrap">
+          <p class="eyebrow">Research focus</p>
+          <h2 id="focus-title">How can sunlight and carbon materials turn salt water into fresh water?</h2>
+          <p class="lead">I study sustainable materials for water treatment, from solar desalination and carbon adsorbents to green nanotechnology.</p>
+          <a class="text-link" href="#research">Selected research <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </section>
+    </div>
+
+    <section id="research" class="section" aria-labelledby="work-title">
+      <div class="wrap heading">
         <h2 id="work-title">Selected research</h2>
         <a class="model-link" href="#illustration"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> <span>Solar still illustration</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <div class="projects">
-        <article class="project">
-          <img src="assets/solar.webp" alt="" width="1100" height="550" loading="lazy">
+      <div class="wrap projects">
+        <article class="project" id="work-solar">
+          <div class="sample"><img src="assets/solar.webp" alt="" width="1100" height="550" loading="lazy"><span aria-hidden="true">01</span></div>
           <div class="project-info">
             <span class="kind">First-author review</span>
             <h3>Solar desalination</h3>
@@ -130,8 +174,8 @@
             </details>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/carbon.webp" alt="" width="1100" height="550" loading="lazy">
+        <article class="project" id="work-carbon">
+          <div class="sample"><img src="assets/carbon.webp" alt="" width="1100" height="550" loading="lazy"><span aria-hidden="true">02</span></div>
           <div class="project-info">
             <span class="kind">Experimental research</span>
             <h3>Iron-modified carbon</h3>
@@ -144,8 +188,8 @@
             </details>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/green.webp" alt="" width="1100" height="550" loading="lazy">
+        <article class="project" id="work-green">
+          <div class="sample"><img src="assets/green.webp" alt="" width="1100" height="550" loading="lazy"><span aria-hidden="true">03</span></div>
           <div class="project-info">
             <span class="kind">Review manuscript</span>
             <h3>Green nanotechnology</h3>
@@ -188,20 +232,33 @@
       </section>
     </section>
 
-    <section id="about" class="section tint" aria-labelledby="about-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="about-title">About me</h2>
+    <section id="about" aria-labelledby="about-label">
+      <div class="profile">
+        <div class="about-photo">
+          <div class="portrait">
+            <img src="assets/photos/hussain-768.webp" srcset="assets/photos/hussain-400.webp 400w, assets/photos/hussain-768.webp 768w" sizes="(max-width: 700px) 100vw, 50vw" width="769" height="900" loading="lazy" decoding="async" alt="Muhammad Hussain Rai in Central Park">
+          </div>
+          <div class="hero-paging" role="group" aria-label="Featured photos" hidden>
+            <span class="photo-label" aria-live="polite" aria-atomic="true">Central Park, New York</span>
+            <button class="round" aria-label="Previous featured photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+            <button class="round" aria-label="Next featured photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="profile-copy">
+          <p class="eyebrow" id="about-label">About me</p>
+          <h2 id="about-title">Muhammad<br>Hussain Rai</h2>
           <p class="bio">I’m a chemistry graduate from Government College University Faisalabad in Pakistan. I studied carbon adsorbents in the lab. I’m interested in how these materials perform when the water source changes.</p>
           <p>I represented Pakistan at Concord University as a Global UGRAD exchange student. Back at GCUF, I founded the university’s first American Chemical Society student chapter.</p>
           <a class="text-link" href="assets/muhammad-hussain-rai-cv.pdf">View my CV (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+      </div>
+      <div class="wrap split section">
           <figure class="campus">
             <a class="show-photo" href="assets/photos/concord-1440.webp">
-              <img src="assets/photos/concord-400.webp" srcset="assets/photos/concord-400.webp 400w, assets/photos/concord-768.webp 768w, assets/photos/concord-1440.webp 1440w" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 40vw, 470px" width="2621" height="3481" loading="lazy" decoding="async" alt="Holding the Pakistani flag beside the Concord University sign">
+              <img src="assets/photos/concord-400.webp" srcset="assets/photos/concord-400.webp 400w, assets/photos/concord-768.webp 768w, assets/photos/concord-1440.webp 1440w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 42vw, 600px" width="2621" height="3481" loading="lazy" decoding="async" alt="Holding the Pakistani flag beside the Concord University sign">
             </a>
             <figcaption>Global UGRAD exchange · West Virginia, 2024</figcaption>
           </figure>
-        </div>
         <div>
           <div id="education">
             <h3>Education</h3>
@@ -346,7 +403,7 @@
       </div>
     </section>
 
-    <section id="gallery" class="section tint" aria-labelledby="gallery-title">
+    <section id="gallery" class="section" aria-labelledby="gallery-title">
       <div class="wrap">
         <div class="heading">
           <h2 id="gallery-title">Gallery</h2>
@@ -484,6 +541,7 @@
       <img src="assets/photos/sunset-400.webp" srcset="assets/photos/sunset-400.webp 400w, assets/photos/sunset-768.webp 768w, assets/photos/sunset-1440.webp 1440w" sizes="100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Watching the New York skyline at sunset">
       <div class="wrap">
         <div>
+          <p class="eyebrow">Contact</p>
           <h2 id="contact-title">Get in touch</h2>
           <p>I welcome conversations about research collaborations, graduate opportunities and materials for water treatment.</p>
           <a class="email" href="mailto:contact@hussainrai.me">contact@hussainrai.me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>

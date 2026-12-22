@@ -5,6 +5,16 @@ const nav = document.querySelector('#navigation');
 const mobile = matchMedia('(max-width: 850px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Request native smooth scrolling for intentional section jumps only.
+let restoreScroll;
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || reduced.matches || !event.target.closest('a[href^="#"]')) return;
+  document.documentElement.classList.add('follow-anchor');
+  clearTimeout(restoreScroll);
+  restoreScroll = setTimeout(() => document.documentElement.classList.remove('follow-anchor'), 2500);
+});
+document.addEventListener('scrollend', () => document.documentElement.classList.remove('follow-anchor'));
+
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
 function updateLocation() {
@@ -18,9 +28,191 @@ function updateLocation() {
   links.forEach(link => link.removeAttribute('aria-current'));
   links[current].setAttribute('aria-current', 'location');
 }
-window.addEventListener('scroll', updateLocation, {passive: true});
-window.addEventListener('resize', updateLocation);
-updateLocation();
+// The camera and the waterline follow native scrolling. Nothing traps the
+// wheel, intercepts touch, or changes the speed of the page.
+const opening = document.querySelector('.opening');
+const screenOne = document.querySelector('.hero-screen');
+const film = screenOne.querySelector('.hero-film');
+const movie = film.querySelector('video');
+const playback = screenOne.querySelector('.playback');
+const progress = playback.querySelector('.progress');
+const focusScene = document.getElementById('focus');
+const waterline = focusScene.querySelector('.surface');
+const wavePaths = waterline.querySelectorAll('path');
+const aperture = focusScene.querySelector('.aperture');
+const lab = focusScene.querySelector('.lab');
+const compactFilm = matchMedia('(max-width:700px) and (min-height:501px)');
+const saveData = !!navigator.connection?.saveData;
+let pausedByReader = saveData;
+let loaded = false;
+let visible = false;
+let scheduled = false;
+let openingEnd = 0;
+let heroHeight = 0;
+const clamp = value => Math.max(0, Math.min(1, value));
+
+function playFilm() {
+  if (reduced.matches || document.hidden || !visible || pausedByReader || !loaded) {
+    movie.pause();
+    return;
+  }
+  if (!movie.src) {
+    if (!movie.canPlayType('video/mp4')) return;
+    movie.src = compactFilm.matches ? 'assets/mobile.mp4' : 'assets/ocean.mp4';
+  }
+  movie.muted = true;
+  movie.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      pausedByReader = true;
+      playback.hidden = false;
+      announcePlayback();
+    }
+  });
+}
+function announcePlayback() {
+  playback.setAttribute('aria-label', movie.paused ? 'Play animation' : 'Pause animation');
+  playback.classList.toggle('paused', movie.paused);
+}
+movie.addEventListener('playing', () => {
+  film.classList.add('ready');
+  playback.hidden = reduced.matches;
+  announcePlayback();
+});
+movie.addEventListener('pause', announcePlayback);
+movie.addEventListener('error', () => {
+  film.classList.remove('ready');
+  playback.hidden = true;
+});
+movie.addEventListener('timeupdate', () => {
+  if (movie.duration) progress.style.strokeDashoffset = 1 - movie.currentTime / movie.duration;
+});
+playback.addEventListener('click', () => {
+  pausedByReader = !movie.paused;
+  playFilm();
+  announcePlayback();
+});
+document.addEventListener('visibilitychange', playFilm);
+compactFilm.addEventListener('change', () => {
+  if (!movie.src) return;
+  film.classList.remove('ready');
+  movie.pause();
+  movie.removeAttribute('src');
+  movie.load();
+  playFilm();
+});
+function startFilm() {
+  loaded = true;
+  if (saveData && !reduced.matches && movie.canPlayType('video/mp4')) playback.hidden = false;
+  announcePlayback();
+  playFilm();
+}
+if (document.readyState === 'complete') startFilm();
+else window.addEventListener('load', startFilm, {once: true});
+
+// Sample a continuous height field at the surface, its reflection and the thin
+// meniscus. The top and bottom contours have slightly different wavelengths.
+function crest(phase) {
+  const y = (x, edge) => {
+    const height = 85 + 35*Math.sin(x/245 + phase) + 21*Math.sin(x/149 - phase*.64);
+    return (height + (edge ? 24 + 11*Math.cos(x/158 + phase) : 0)).toFixed(1);
+  };
+  let line = 'M0 ' + y(0);
+  let back = '';
+  for (let x = 40; x <= 1600; x += 40) {
+    line += 'L' + x + ' ' + y(x);
+    back = 'L' + x + ' ' + y(x, true) + back;
+  }
+  wavePaths[0].setAttribute('d', line + 'V202H0Z');
+  wavePaths[1].setAttribute('d', line + back + 'L0 ' + y(0,true) + 'Z');
+  wavePaths[2].setAttribute('d', line);
+}
+function paintScroll() {
+  scheduled = false;
+  const y = Math.max(0, scrollY);
+  const inShot = y < heroHeight - 2;
+  if (inShot !== visible) {
+    visible = inShot;
+    playFilm();
+  }
+  header.classList.toggle('scrolled', y > openingEnd - header.offsetHeight - 2);
+  updateLocation();
+  if (y > openingEnd || reduced.matches) return;
+  const dive = clamp(y/heroHeight);
+  const turn = clamp((y - heroHeight + innerHeight)/(innerHeight + openingEnd - heroHeight));
+  waterline.style.opacity = clamp(dive * 8);
+  if (dive < 1) crest(1 + dive*6);
+  aperture.style.setProperty('--angle', (turn * 245 - 90).toFixed(2) + 'deg');
+  lab.style.transform = 'scale(' + (1 + (1 - dive)*.19).toFixed(4) + ')';
+}
+function queueScroll() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(paintScroll);
+}
+function measure() {
+  openingEnd = opening.offsetTop + opening.offsetHeight;
+  heroHeight = screenOne.offsetHeight;
+  queueScroll();
+}
+window.addEventListener('scroll', queueScroll, {passive: true});
+window.addEventListener('resize', measure);
+if (window.ResizeObserver) new ResizeObserver(measure).observe(opening);
+measure();
+paintScroll();
+
+// When tabbing backwards, reveal a control covered by the rising water.
+screenOne.addEventListener('focusin', event => {
+  if (!event.target.matches(':focus-visible') || scrollY < 1) return;
+  const bottom = event.target.getBoundingClientRect().bottom;
+  const crestTop = focusScene.getBoundingClientRect().top - waterline.offsetHeight;
+  if (bottom > crestTop && getComputedStyle(screenOne).position === 'sticky') {
+    window.scrollTo({top: opening.offsetTop, behavior: 'instant'});
+  }
+});
+
+// Small eased camera moves on a fine pointer. Let the compositor do the easing.
+screenOne.addEventListener('pointermove', event => {
+  if (!visible || reduced.matches || pausedByReader || event.pointerType !== 'mouse') return;
+  film.style.setProperty('--x', ((.5 - event.clientX/innerWidth)*1.9) + '%');
+  film.style.setProperty('--y', ((.5 - event.clientY/innerHeight)*1.8) + '%');
+});
+screenOne.addEventListener('pointerleave', () => {
+  film.style.removeProperty('--x');
+  film.style.removeProperty('--y');
+});
+
+// Content is visible by default, including when scripting or animations fail.
+const reveals = new Set();
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      if (reduced.matches || target.matches(':focus-within')) return;
+      const frame = target.matches('.show-photo,.about-photo,.sample');
+      const delay = Math.min(2, [...target.parentNode.children].indexOf(target)) * 65;
+      const keyframes = frame
+        ? [{clipPath:'inset(0 0 24% 0)', opacity:.18}, {clipPath:'inset(0)', opacity:1}]
+        : [{transform:'translateY(32px)', opacity:.15}, {transform:'none', opacity:1}];
+      const a = target.animate(keyframes, {duration:frame ? 960 : 710, delay, easing:'cubic-bezier(.18,.77,.18,1)', fill:'backwards'});
+      reveals.add(a);
+      a.onfinish = a.oncancel = () => reveals.delete(a);
+    });
+  }, {threshold: .08});
+  document.querySelectorAll('#focus .wrap,.heading,.project,.explain,.exhibit,.profile-copy,.about-photo,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
+}
+reduced.addEventListener('change', () => {
+  if (reduced.matches) {
+    reveals.forEach(a => a.cancel());
+    playback.hidden = true;
+    film.style.removeProperty('--x');
+    film.style.removeProperty('--y');
+    lab.style.removeProperty('transform');
+    aperture.style.removeProperty('--angle');
+  } else if (pausedByReader && (movie.src || saveData)) playback.hidden = false;
+  playFilm();
+  measure();
+});
 
 // Keep the list and ordinary full-image links as the no-script gallery.
 const strip = document.querySelector('.photos');
@@ -31,7 +223,7 @@ const portrait = document.querySelector('.portrait');
 const heroPaging = document.querySelector('.hero-paging');
 const photoLabel = heroPaging.querySelector('.photo-label');
 const featured = [
-  {image: portrait.querySelector('img'), caption: photoLabel.textContent},
+  {image: portrait.querySelector('img'), caption: photoLabel.textContent, alt: portrait.querySelector('img').alt},
   {image: strip.querySelector('a[href*="/chemcon-"] img'), caption: 'CHEMCON 25', alt: 'Muhammad Hussain Rai at CHEMCON 25'},
   {image: strip.querySelector('a[href*="/new-york-"] img'), caption: 'New York City', alt: 'Muhammad Hussain Rai on the waterfront in New York City'}
 ];
@@ -46,7 +238,15 @@ async function stepPhoto(direction) {
   heroPaging.querySelectorAll('button').forEach(button => button.setAttribute('aria-disabled', 'true'));
   try {
     await next.decode();
-    portrait.replaceChildren(next);
+    if (reduced.matches) portrait.replaceChildren(next);
+    else {
+      const previous = portrait.lastElementChild;
+      portrait.replaceChildren(previous, next);
+      previous.alt = '';
+      next.addEventListener('animationend', () => {
+        if (next === portrait.lastElementChild) previous.remove();
+      }, {once: true});
+    }
     featuredIndex = index;
     photoLabel.textContent = caption;
   } catch {
@@ -80,7 +280,11 @@ if (dialog.showModal) {
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
     dialog.querySelector('span').textContent = (active + 1) + ' / ' + photos.length + ' · ' + photo.textContent.trim();
-    dialog.querySelector('img').src = photo.href;
+    const full = dialog.querySelector('img');
+    full.src = photo.href;
+    if (!reduced.matches && full.animate) {
+      full.animate([{opacity:.25, transform:'scale(.985)'}, {opacity:1, transform:'none'}], {duration:360, easing:'ease-out'});
+    }
   }
   // Story images open at their matching position in the complete gallery.
   document.querySelectorAll('.photos a, .show-photo').forEach(link => link.addEventListener('click', event => {
