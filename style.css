@@ -310,6 +310,33 @@ figcaption { margin-top: .65em; font-size: .91rem }
   display: grid; grid-template-columns: 1fr 1fr; gap: 9%;
   margin-top: clamp(48px,6vw,96px); padding-top: clamp(48px,6vw,96px); border-top: 1px solid var(--line);
 }
+#achievements {
+  margin-top: clamp(36px, 5vw, 84px); padding-top: clamp(36px, 5vw, 84px);
+  border-top: 1px solid var(--line);
+}
+#honors-title { margin-bottom: .75em; font-size: clamp(2.35rem, 3.85vw, 4.75rem) }
+#ugrad-award {
+  display: grid; grid-template-columns: 1fr 53%; align-items: center; gap: 6%;
+  scroll-margin-top: 20px;
+}
+.award-copy h4 {
+  font: 400 clamp(2.05rem, 3.2vw, 3.85rem)/1.04 Newsreader, Georgia, serif;
+  letter-spacing: -.035em; text-wrap: balance; margin-bottom: .4em;
+}
+.award-copy .date { margin-bottom: 1.35em }
+.award-copy p { font-size: clamp(1rem, 1.26vw, 1.35rem); max-width: 32em }
+.award-photo { display: block; cursor: zoom-in; color: var(--accent) }
+.award-photo img { width: 100%; height: auto; border-radius: 5px }
+.award-photo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 44px; margin: 0 }
+.award-photo:is(:hover,:focus-visible) figcaption { text-decoration: underline; text-underline-offset: .3em }
+.other-honors { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; margin-top: clamp(24px, 3vw, 54px) }
+.other-honors p { margin: 0; border-top: 1px solid var(--line); padding-top: 20px }
+.other-honors strong { display: block; font-size: 1.1rem; margin-bottom: 6px }
+@media (max-width: 760px) {
+  #ugrad-award, .other-honors { grid-template-columns: 1fr; gap: 22px }
+  .award-copy h4 { font-size: clamp(1.8rem, 7vw, 2.35rem) }
+  .award-copy .date { font-size: .7rem; margin-bottom: .9em }
+}
 #bonner { background: #fff0e9; color: #513635 }
 .service-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center }
 .service-intro h2 { margin-bottom: .2em; color: #52182d }
