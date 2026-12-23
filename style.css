@@ -339,7 +339,7 @@ figcaption { margin-top: .65em; font-size: .91rem }
   display: grid; grid-template-columns: 1fr 53%; align-items: center; gap: 6%;
   scroll-margin-top: 20px;
 }
-.award-copy h4 {
+.award-copy h4, #badges-title {
   font: 400 clamp(2.05rem, 3.2vw, 3.85rem)/1.04 Newsreader, Georgia, serif;
   letter-spacing: -.035em; text-wrap: balance; margin-bottom: .4em;
 }
@@ -349,12 +349,45 @@ figcaption { margin-top: .65em; font-size: .91rem }
 .award-photo img { width: 100%; height: auto; border-radius: 5px }
 .award-photo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 44px; margin: 0 }
 .award-photo:is(:hover,:focus-visible) figcaption { text-decoration: underline; text-underline-offset: .3em }
+#irex-badges {
+  margin-top: clamp(32px, 4vw, 68px); padding-top: clamp(32px, 4vw, 68px);
+  border-top: 1px solid var(--line); scroll-margin-top: 12px;
+}
+.badges {
+  list-style: none; padding: 0; margin-top: clamp(26px, 3vw, 48px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.badges li + li { border-left: 1px solid var(--line) }
+.badges a {
+  display: grid; justify-items: center; text-align: center; gap: 4px; padding: 6px 10px;
+  font-size: .93rem; line-height: 1.4; border-radius: 5px;
+}
+.badges img { width: clamp(160px, 16vw, 220px); margin-bottom: 14px }
+.badges strong { font-size: clamp(1.03rem, 1.45vw, 1.35rem); line-height: 1.25; text-wrap: balance }
+.badge-link { display: inline-flex; align-items: center; gap: .4em; margin-top: 9px; font-weight: 550; color: var(--accent) }
+.badges a:is(:hover,:focus-visible) .badge-link { text-decoration: underline; text-underline-offset: .3em }
+@media (prefers-reduced-motion: no-preference) {
+  .badges img { transition: transform .45s var(--ease) }
+  .badges a:is(:hover,:focus-visible) img { transform: translateY(-4px) }
+}
+@media (max-width: 800px) {
+  .badges { grid-template-columns: 1fr; margin-top: 0 }
+  .badges li + li { border-left: 0; border-top: 1px solid var(--line) }
+  .badges a {
+    grid-template-columns: clamp(96px, 30vw, 148px) 1fr; column-gap: clamp(12px, 4vw, 32px);
+    align-content: center; justify-items: start; text-align: left; padding: 20px 0; font-size: .875rem;
+  }
+  .badges img { grid-row: 1 / 4; align-self: center; width: 100%; margin: 0 }
+  .badges strong { align-self: end; font-size: clamp(1.05rem, 3vw, 1.3rem) }
+  .badges a > span { align-self: center }
+  .badges a .badge-link { align-self: start; margin-top: 4px }
+}
 .other-honors { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; margin-top: clamp(24px, 3vw, 54px) }
 .other-honors p { margin: 0; border-top: 1px solid var(--line); padding-top: 20px }
 .other-honors strong { display: block; font-size: 1.1rem; margin-bottom: 6px }
 @media (max-width: 760px) {
   #ugrad-award, .other-honors { grid-template-columns: 1fr; gap: 22px }
-  .award-copy h4 { font-size: clamp(1.8rem, 7vw, 2.35rem) }
+  .award-copy h4, #badges-title { font-size: clamp(1.8rem, 7vw, 2.35rem) }
   .award-copy .date { font-size: .7rem; margin-bottom: .9em }
 }
 #bonner { background: #fff0e9; color: #513635 }
