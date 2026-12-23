@@ -1,5 +1,5 @@
 .seminar-cover {
-  background: linear-gradient(115deg, #0e2136 10%, #102e51 67%, #144967);
+  background: var(--feature);
   color: #fffefa;
 }
 .spread, .notes {
@@ -12,7 +12,7 @@
   letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 }
 :is(.organizer,.seminar-team) { display: block; border-radius: 4px; outline-offset: 7px }
-:is(.organizer,.seminar-team) img { width: 100%; border-radius: 3px; box-shadow: 0 18px 44px #02142640 }
+:is(.organizer,.seminar-team) img { width: 100%; border-radius: 3px; box-shadow: 0 18px 44px #15132f40 }
 :is(.organizer,.seminar-team) figcaption {
   display: flex; justify-content: space-between; gap: 10px; align-items: center; min-height: 46px;
   font-weight: 550; font-size: clamp(.94rem, 1.25vw, 1.2rem); margin-top: 6px;
@@ -21,9 +21,9 @@
 :is(.organizer,.seminar-team):is(:hover,:focus-visible) figcaption { text-decoration: underline; text-underline-offset: .3em }
 .notes { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: min(7vw, 112px) }
 .notes h2 { color: var(--ink); font-size: clamp(2.55rem, 4.6vw, 5.2rem) }
-.notes em { color: var(--pine) }
+.notes em { color: var(--violet) }
 .notes div + div { font-size: clamp(1.03rem, 1.3vw, 1.25rem); line-height: 1.65 }
-.notes p a { color: var(--pine); text-decoration: underline; text-underline-offset: .22em }
+.notes p a { color: var(--violet); text-decoration: underline; text-underline-offset: .22em }
 .issued { border-top: 1px solid var(--line); margin-top: 1.5em; padding-top: 1em; font-size: .9em }
 @media (max-width: 800px) {
   .spread, .notes { grid-template-columns: 1fr; gap: 26px; padding-block: 40px }
@@ -52,6 +52,6 @@
 }
 
 .seminar-team { cursor: zoom-in }
-.notes .organizer { margin-top: 1.55rem; max-width: min(30rem, 88svh); color: var(--pine) }
+.notes .organizer { margin-top: 1.55rem; max-width: min(30rem, 88svh); color: var(--violet) }
 .notes .organizer .icon { color: currentColor }
-.notes .organizer img { box-shadow: 0 9px 30px #031d301c }
+.notes .organizer img { box-shadow: 0 9px 30px #15132f1c }

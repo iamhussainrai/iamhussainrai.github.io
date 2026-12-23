@@ -7,21 +7,21 @@
     <path id="fir" d="M0 0l-6 14h3l-6 12h4l-6 12h9v6h4v-6h9L5 26h4L3 14h3Z"/>
   </defs>
   <circle cx="80" cy="80" r="79" fill="#fff9e8"/>
-  <g stroke="#15554e" fill="none">
+  <g stroke="#513680" fill="none">
     <circle cx="80" cy="80" r="74" stroke-width="1.6"/>
     <circle cx="80" cy="80" r="48" stroke-width="2"/>
   </g>
-  <g fill="#12443c" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+  <g fill="#282144" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
     <text font-size="15" letter-spacing="4"><textPath href="#top" startOffset="50%">ATHENS</textPath></text>
     <text font-size="13" letter-spacing="2.1"><textPath href="#bottom" startOffset="50%">WEST VIRGINIA</textPath></text>
     <path d="M20 66l1.8 6.2L28 74l-6.2 1.8L20 82l-1.8-6.2L12 74l6.2-1.8ZM140 66l1.8 6.2L148 74l-6.2 1.8L140 82l-1.8-6.2L132 74l6.2-1.8Z"/>
   </g>
   <g clip-path="url(#sky)">
     <circle cx="90" cy="62" r="16" fill="#eda944"/>
-    <path d="M27 70q8-2 20 4l21-10 5 1 6-3 21 12 10-4 21 8v50H27Z" fill="#93bbae"/>
-    <path d="M22 91l31-15 10 3 7-1 18 9 21-8 23 6v45H22Z" fill="#398171"/>
-    <path d="M28 91q27 0 60 11 28-17 52-13v42H28Z" fill="#10463f"/>
-    <g fill="#10463f">
+    <path d="M27 70q8-2 20 4l21-10 5 1 6-3 21 12 10-4 21 8v50H27Z" fill="#b7a3dc"/>
+    <path d="M22 91l31-15 10 3 7-1 18 9 21-8 23 6v45H22Z" fill="#8264b2"/>
+    <path d="M28 91q27 0 60 11 28-17 52-13v42H28Z" fill="#392e65"/>
+    <g fill="#392e65">
       <use href="#fir" transform="translate(54 57)"/>
       <use href="#fir" transform="translate(41 70) scale(.75)"/>
       <use href="#fir" transform="translate(67 74) scale(.65)"/>

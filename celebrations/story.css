@@ -16,7 +16,7 @@
 
 .cover {
   display: grid; grid-template-columns: 46% 54%; align-items: center;
-  background: var(--ink); color: #fffefa; position: relative;
+  background: var(--feature); color: #fffefa; position: relative;
 }
 .lead { padding: 4vw 2vw 4vw var(--edge) }
 .classmates { display: block; position: relative; cursor: zoom-in }
@@ -43,7 +43,7 @@
   padding-block: clamp(64px, 7.7vw, 144px);
 }
 .passage h2 { font-size: clamp(2.9rem, 5.1vw, 5.7rem); max-width: 9em; text-wrap: wrap }
-.passage em { color: var(--pine) }
+.passage em { color: var(--violet) }
 .passage div + div { font-size: clamp(1.04rem, 1.36vw, 1.4rem); line-height: 1.7; max-width: 33em }
 .passage p a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em }
 .passage .btn { margin-top: 1.8em }
