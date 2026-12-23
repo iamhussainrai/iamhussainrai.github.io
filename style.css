@@ -291,9 +291,19 @@ summary:hover { color: #092e28 }
 .split { display: grid; grid-template-columns: 44% 1fr; gap: 9%; align-items: center }
 .campus img { aspect-ratio: .91; object-position: 50% 45% }
 .text-link { margin-top: 18px }
-.degree { padding-block: 1.2em .25em; border-bottom: 1px solid var(--line) }
+#education, #student-support { scroll-margin-top: 20px }
+.degree { padding-block: 1.5em .4em; border-bottom: 1px solid var(--line) }
+.school {
+  display: grid; grid-template-columns: clamp(82px, 8.5vw, 120px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 30px); align-items: center; margin-bottom: 1.1rem;
+}
+.school img { width: 100%; justify-self: center }
+.school .crest { width: 77% }
+.school p { font-size: .95rem }
+.degree > p { display: flex; flex-wrap: wrap; gap: 2px 16px; justify-content: space-between }
+.gpa { white-space: nowrap; font-weight: 550; color: var(--ink) }
 .date { display: block; margin-bottom: .6rem; letter-spacing: .07em }
-.degree h4 { margin-bottom: 4px; font-size: 1.14rem }
+.degree h4 { margin-bottom: 4px; font-size: clamp(1.08rem, 1.45vw, 1.4rem); line-height: 1.25 }
 .degree details p { padding-bottom: 12px }
 .history h3,.stories h3,.recognition h3 { margin-bottom: .5em }
 figcaption { margin-top: .65em; font-size: .91rem }
@@ -361,9 +371,10 @@ figcaption { margin-top: .65em; font-size: .91rem }
   text-align: center; font-size: clamp(2rem,4.4vw,6rem); line-height: 1.08; letter-spacing: -.04em;
 }
 #bonner em { color: #a32e43 }
-.stories { margin-top: clamp(30px,3.8vw,72px) }
+.stories { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(36px, 4vw, 68px); margin-top: clamp(30px,3.8vw,72px) }
 .stories img { aspect-ratio: 1.6; object-position: center 30% }
 .stories #interview img { aspect-ratio: 16/9; margin-block: 3.125% }
+#student-support img { object-position: bottom }
 
 #celebrations { grid-column: 1 / -1; margin-bottom: 1vw; scroll-margin-top: 20px }
 #celebrations a {
@@ -424,7 +435,7 @@ figcaption { margin-top: .65em; font-size: .91rem }
 .photos a:hover { color: var(--accent) }
 .photos a:focus-visible { outline-offset: 2px }
 .photos img { width: 100%; aspect-ratio: 1.26; object-fit: cover; object-position: 50% 38%; border-radius: 5px; background: #dde6fa; margin-bottom: .7rem }
-.photos a[href*="/crossnet-"] img { object-fit: contain; background: var(--mist) }
+.photos a[href*="/crossnet-"] img, .photos a[href$="/student-support.svg"] img { object-fit: contain; background: var(--mist) }
 .photos a[href*="/handshake-"] img, .photos a[href*="/princeton-"] img { object-position: 50% 57% }
 .photos a[href*="/sorting-"] img, .photos a[href*="/washing-"] img, .photos a[href*="/tie-dye-"] img { object-position: top }
 dialog { width: min(1100px, 100% - 28px); padding: 0; background: #041331; border: 0; color: #fff; border-radius: 6px }
@@ -458,6 +469,7 @@ footer a { color: var(--accent) }
   :root { --edge: 4.5vw }
   #navigation { gap: 1.55vw }
   .split,.recognition,.service-intro { gap: 6% }
+  .degree > p { flex-direction: column }
   .jump { column-gap: 14px }
   .jump a { font-size: .92rem }
   .project h3 { font-size: 1.72rem }
