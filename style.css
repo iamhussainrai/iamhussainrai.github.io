@@ -375,6 +375,7 @@ figcaption { margin-top: .65em; font-size: .91rem }
 #impact, #cultural-ambassador, #alumni-academy { scroll-margin-top: 20px }
 .history .certificate, .award-copy .certificate { margin-top: 20px }
 #impact .certificate img { width: clamp(108px, 10vw, 150px) }
+#impact .text-link { margin-top: 6px; scroll-margin-bottom: 3rem }
 #achievements .certificate img { width: clamp(92px, 9vw, 138px) }
 :is(.badges a, .certificate):is(:hover,:focus-visible) .badge-link { text-decoration: underline; text-underline-offset: .3em }
 @media (min-width: 701px) and (max-width: 940px) {
@@ -728,6 +729,7 @@ footer a { color: var(--accent) }
   }
   #navigation a::after,.nav-toggle span,.btn .icon,.text-link .icon,.model-link .icon,.round .icon,.nav-contact .icon,.scroll-hint .icon { transition: transform .55s var(--ease) }
   .cv:hover .icon,.text-link:hover .icon,.scroll-hint:hover .icon { transform: translateY(4px) }
+  #impact .text-link:hover .icon { transform: translateX(4px) }
   .nav-contact:hover .icon { transform: translate(3px,-3px) }
   .actions .primary:hover .icon,.model-link:hover .icon:last-child { transform: translateX(4px) }
   .show-photo img,.sample img { transition: transform 1s var(--ease) }
