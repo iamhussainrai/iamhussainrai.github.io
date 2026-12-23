@@ -297,7 +297,7 @@ summary:hover { color: #092e28 }
   display: grid; grid-template-columns: clamp(82px, 8.5vw, 120px) minmax(0, 1fr);
   gap: clamp(16px, 2vw, 30px); align-items: center; margin-bottom: 1.1rem;
 }
-.school a { border-radius: 4px }
+.school a { border-radius: 4px; scroll-margin-bottom: 3rem }
 .school img { width: 100%; margin-inline: auto }
 .school .crest { width: 77% }
 .school p { font-size: .95rem }
@@ -354,6 +354,8 @@ figcaption { margin-top: .65em; font-size: .91rem }
   margin-top: clamp(32px, 4vw, 68px); padding-top: clamp(32px, 4vw, 68px);
   border-top: 1px solid var(--line); scroll-margin-top: 12px;
 }
+#badges-title { display: flex; align-items: center; gap: .4em }
+#badges-title img { width: min(2.7em, 130px); flex: none }
 .badges {
   list-style: none; padding: 0; margin-top: clamp(26px, 3vw, 48px);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -633,6 +635,7 @@ footer a { color: var(--accent) }
 }
 @media (max-width: 370px) {
   :root { --edge: 16px }
+  #badges-title { font-size: clamp(1.55rem, 8.2vw, 1.8rem); gap: .32em }
   .social { gap: 0 11px }
   .flat { margin: 0 }
   .rotate { gap: 6px; font-size: .9rem }
