@@ -547,6 +547,7 @@ export function mount(root) {
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
     placeLabels(w, h);
+    if (!viewport.classList.contains('rendered')) viewport.classList.add('rendered');
     const moving = Math.abs(targetAzimuth - azimuth) + Math.abs(targetElevation - elevation) + Math.abs(targetHeight - height) > .001;
     if (visible && !document.hidden && (state.playing || moving)) frame = requestAnimationFrame(render);
   }
@@ -576,6 +577,7 @@ export function mount(root) {
     cancelAnimationFrame(frame);
     frame = 0;
     lost = true;
+    viewport.classList.remove('rendered');
   });
   canvas.addEventListener('webglcontextrestored', () => { lost = false; size(); });
 

@@ -239,10 +239,12 @@ async function startModel() {
   if (model || launch.disabled) return;
   const fromPoster = document.activeElement === launch;
   launch.disabled = true;
+  approach.disconnect();
+  reduced.removeEventListener('change', prepareScene);
   launch.querySelector('span').textContent = 'Loading 3D…';
   notice.textContent = 'Loading the interactive evaporator…';
   try {
-    const {mount} = await import('./model.js?v=evaporator');
+    const {mount} = await import('./model.js?v=evaporator-2');
     model = mount(lab);
   } catch (error) {
     showScene(false);
@@ -297,11 +299,22 @@ async function startModel() {
   select(topic);
 }
 
-launch.hidden = false;
-launch.addEventListener('click', startModel);
-document.querySelectorAll('a[href="#illustration"]').forEach(link => {
-  link.addEventListener('click', event => {
-    if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
-        !event.altKey && !reduced.matches) startModel();
-  });
-});
+// Load as the section approaches. The renderer waits for the actual canvas
+// to enter the viewport, and stops drawing whenever it leaves.
+let approach;
+function prepareScene() {
+  launch.hidden = !reduced.matches;
+  if (reduced.matches) approach.disconnect();
+  else approach.observe(lab.querySelector('.stage'));
+}
+
+if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
+  approach = new IntersectionObserver(entries => {
+    if (!reduced.matches && entries.some(entry => entry.isIntersecting)) startModel();
+  }, {rootMargin: '0px 0px 480px'});
+  launch.addEventListener('click', startModel);
+  reduced.addEventListener('change', prepareScene);
+  prepareScene();
+} else {
+  showScene(false);
+}
