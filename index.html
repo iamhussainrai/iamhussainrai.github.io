@@ -11,10 +11,10 @@
   <meta name="theme-color" content="#102329">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=evaporator">
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="assets/vendor/gsap.min.js"></script>
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=evaporator"></script>
 </head>
 <body>
   <a class="skip" href="#research">Skip to research</a>
@@ -123,7 +123,7 @@
       <span id="focus" aria-hidden="true"></span>
       <div class="wrap heading">
         <h2 id="work-title">Selected research</h2>
-        <a class="model-link" href="#illustration"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> <span>Solar still illustration</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="model-link" href="#illustration"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> <span>3D evaporator model</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="wrap projects">
         <article class="project" id="work-solar">
@@ -137,7 +137,7 @@
               <summary>Manuscript details</summary>
               <h4>Toward Deployable Solar Desalination: From Material Innovation to Sustainable Deployment</h4>
               <p>In this supervised review, I compared the structure and performance of carbon-based photothermal materials. I identified gaps in life-cycle assessments and proposed design strategies for use outside the laboratory.</p>
-              <a class="text-link" href="#illustration">See how solar desalination works <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+              <a class="text-link" href="#illustration">Explore the 3D evaporator <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
             </details>
           </div>
         </article>
@@ -170,31 +170,113 @@
           </div>
         </article>
       </div>
-      <section id="illustration" aria-labelledby="model-title">
-        <div class="explain">
-          <p class="eyebrow">Conceptual illustration</p>
-          <h3 id="model-title">Solar-driven water treatment</h3>
-          <p>This solar still is a conceptual example. It does not depict a device I built or report measured results.</p>
-          <ol class="stages">
-            <li><strong>Light absorption</strong><p>A dark surface absorbs sunlight and converts it to heat near the water’s surface.</p></li>
-            <li><strong>Evaporation</strong><p>Water vapor rises from the warm surface. Dissolved salts stay in the basin.</p></li>
-            <li><strong>Condensation</strong><p>Vapor cools on the sloped cover. Droplets run down into a separate channel.</p></li>
-          </ol>
+      <section id="illustration" class="lab" aria-labelledby="model-title">
+        <div class="lab-head">
+          <p class="eyebrow">From my solar desalination review</p>
+          <h3 id="model-title">Inside a 3D solar evaporator</h3>
+          <p>High rates in a clean lab test are only the start. Turn the model, change its shape, and see where heat, water, salt and microbes go.</p>
         </div>
-        <div class="exhibit">
+        <div class="stage">
           <div class="viewport">
-            <img class="diagram" src="assets/still.svg" width="600" height="425" loading="lazy" alt="Sunlight warms an absorber over salt water. Vapor rises to a sloping glass cover and droplets flow to a collection channel.">
-          </div>
-          <div class="controls">
-            <button class="btn primary explore" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> Explore in 3D</button>
-            <div class="rotate" hidden>
-              <button class="round" aria-label="Rotate left"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
-              <button class="round" aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M4 10a8.3 8.3 0 1 1 .6 6"/></svg></button>
-              <button class="round" aria-label="Rotate right"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-              <button class="flat">Static view</button>
+            <img class="poster" src="assets/evaporator.webp" width="1202" height="1002" loading="lazy" alt="A dark cylindrical carbon evaporator floating on salt water inside a sloped glass condensation chamber, lit by sunlight.">
+            <button class="explore btn" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span>Explore in 3D</span></button>
+            <div class="legend" hidden><span>Cooler than air</span><i></i><span>Hottest</span></div>
+            <div class="view-controls" hidden>
+              <button type="button" data-turn="0.45" aria-label="Rotate left"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+              <button type="button" data-reset aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M4 10a8.3 8.3 0 1 1 .6 6"/></svg></button>
+              <button type="button" data-turn="-0.45" aria-label="Rotate right"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+              <button type="button" data-play aria-label="Pause animation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 5v14M15 5v14"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
             </div>
-            <span role="status"></span>
           </div>
+          <div class="console">
+            <p class="lab-status" role="status"></p>
+            <div class="shape" role="group" aria-label="Evaporator shape" hidden>
+              <button type="button" data-shape="flat" aria-pressed="false">Flat 2D disc</button>
+              <button type="button" data-shape="tall" aria-pressed="true">3D cylinder</button>
+            </div>
+            <div class="geometry" hidden>
+              <label for="ratio">Height ÷ diameter <output data-out="ratio">0.75</output></label>
+              <input id="ratio" type="range" min="0.25" max="1.25" step="0.05" value="0.75">
+              <p><strong data-out="area">4.0×</strong> evaporating area per footprint area <small>(1 + 4h/d)</small></p>
+            </div>
+            <div class="tabs" role="group" aria-label="What to look at" hidden></div>
+            <ol class="modes">
+              <li data-mode="light"><h4>Sunlight</h4><p>Carbon’s conjugated π network absorbs across the solar spectrum. Excited electrons relax and pass their energy to the lattice as heat.</p>
+                <div class="spectrum" aria-label="Approximate solar energy: 5% ultraviolet, 43% visible, 52% near infrared"><span style="--w:5"></span><span style="--w:43">Visible 43%</span><span style="--w:52">Near-IR 52%</span></div><small>Ultraviolet is the remaining 5%.</small></li>
+              <li data-mode="water"><h4>Water supply</h4><p>A wick and fine channels lift water to the hot surface. The foam float keeps that heat out of the bulk water.</p><p class="fact">Blue: feed water rising. Orange: concentrated brine returning.</p></li>
+              <li data-mode="heat"><h4>Heat</h4><p>A side wall that sits below air temperature takes in heat from its surroundings. That extra energy can let a 3D body evaporate more than sunlight alone allows.</p><p class="fact">Sunlight-only ceiling at 1 sun: about 1.5 kg m⁻² h⁻¹ per footprint area.</p></li>
+              <li data-mode="vapour"><h4>Condensation</h4><p>Vapour meets the cooler cover, forms droplets and runs to a separate channel. Dissolved salts stay behind.</p></li>
+              <li data-mode="salt"><h4>Salt</h4><p>Water leaves and ions stay. A tall body can be designed to hold crystals at its rim, but shape alone does not guarantee it: brine also needs a way back.</p>
+                <div class="slider" hidden><label for="salinity">Feed salinity <output data-out="salinity">10 wt% NaCl</output></label><input id="salinity" type="range" min="3.5" max="21" step="0.5" value="10"><label for="hours">Running time <output data-out="hours">4 h</output></label><input id="hours" type="range" min="0" max="8" step="0.5" value="4"></div>
+                <small>Crystal growth is illustrative, not a kinetic model.</small></li>
+              <li data-mode="bio"><h4>Biofouling</h4><p>A conditioning film forms first, then bacteria attach and secrete a gel-like matrix (EPS). It shades the carbon, leaks heat downward and clogs pores.</p>
+                <div class="slider" hidden><label for="days">Time in natural water <output data-out="days">Day 6</output></label><input id="days" type="range" min="0" max="14" step="1" value="6"></div>
+                <small>Coverage is illustrative, not measured.</small></li>
+            </ol>
+          </div>
+        </div>
+        <p class="disclaimer">A conceptual model for explaining mechanisms. It is not a device I built, and it shows no measured results.</p>
+
+        <div class="figures">
+          <figure class="fig">
+            <h4>Heat the surface, not the tank</h4>
+            <svg viewBox="0 0 320 170" role="img" aria-label="A bulk solar still warms all its water. Interfacial evaporation warms only a thin surface layer.">
+              <defs><linearGradient id="f-warm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7a04a"/><stop offset="1" stop-color="#c4662d"/></linearGradient><linearGradient id="f-cool" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b8fb0"/><stop offset="1" stop-color="#10465f"/></linearGradient></defs>
+              <path d="M22 36v106h120V36M178 36v106h120V36" fill="none" stroke="#8fb5bd" stroke-width="2"/>
+              <rect x="24" y="52" width="116" height="88" fill="url(#f-warm)"/><rect x="24" y="126" width="116" height="14" fill="#10171b"/>
+              <rect x="180" y="52" width="116" height="88" fill="url(#f-cool)"/><rect x="180" y="44" width="116" height="10" fill="#10171b"/><rect x="180" y="38" width="116" height="6" fill="#ef7a32"/>
+              <g stroke="#f3c57c" stroke-width="2" fill="none"><path d="M56 8v26m-5-6 5 6 5-6M106 8v26m-5-6 5 6 5-6M212 8v24m-5-6 5 6 5-6M262 8v24m-5-6 5 6 5-6"/></g>
+              <g stroke="#bfeaf4" stroke-width="2" fill="none"><path d="M237 34q-8-8 0-15t0-15"/></g>
+              <g fill="#eef8f7" font-size="12" text-anchor="middle"><text x="82" y="95">all water warms</text><text x="238" y="100">bulk stays cool</text><text x="82" y="163">Bulk still: 30 to 40%</text><text x="238" y="163">Interfacial: 80 to 95%</text></g>
+            </svg>
+            <figcaption>Typical solar-to-vapour efficiencies discussed in the review.</figcaption>
+          </figure>
+
+          <figure class="fig check">
+            <h4>Check a reported rate</h4>
+            <label for="rate">Evaporation rate <output data-out="rate">1.40 kg m⁻² h⁻¹</output></label>
+            <input id="rate" type="range" disabled min="0.3" max="4" step="0.01" value="1.4">
+            <p class="eta"><strong data-out="eta">95%</strong> <span>apparent efficiency at 1 sun</span></p>
+            <div class="meter" aria-hidden="true"><i></i></div>
+            <p class="verdict" data-out="verdict">Within what sunlight alone could supply, before losses.</p>
+            <figcaption>η = ṁh<sub>LV</sub> / q, with h<sub>LV</sub> = 2.43 MJ kg⁻¹, q = 1 kW m⁻², per projected area.</figcaption>
+          </figure>
+
+          <figure class="fig">
+            <h4>Salt builds before it crystallises</h4>
+            <svg viewBox="0 0 320 170" role="img" aria-label="Salt concentration is highest just under the absorber and falls to the bulk value with depth.">
+              <rect x="50" y="24" width="250" height="12" fill="#10171b" stroke="#8fb5bd"/>
+              <rect x="50" y="36" width="250" height="48" fill="#f0a24f" opacity=".2"/><rect x="50" y="84" width="250" height="60" fill="#2b8fb0" opacity=".22"/>
+              <path d="M50 14v130h250" fill="none" stroke="#8fb5bd"/>
+              <path d="M262 37C190 45 112 70 96 142" fill="none" stroke="#ffb057" stroke-width="3"/>
+              <path d="M238 36v108" stroke="#ff8f7a" stroke-dasharray="4 4"/>
+              <g fill="#eef8f7" font-size="12"><text x="56" y="19">absorber</text><text x="58" y="56">boundary layer</text><text x="174" y="124">bulk water</text><text x="234" y="19" text-anchor="end" fill="#ffad9d">saturation ≈ 26 wt%</text><text x="175" y="162" text-anchor="middle">salt concentration →</text><text transform="translate(34 92) rotate(-90)" text-anchor="middle">depth ←</text></g>
+            </svg>
+            <figcaption>Schematic of concentration polarisation. The crowded layer lowers vapour pressure before any crystal is visible.</figcaption>
+          </figure>
+
+          <figure class="fig wide clocks">
+            <h4>Two fouling clocks, one surface</h4>
+            <div class="track salt"><b>Salt</b><ol><li>Ions carried up</li><li>Boundary layer</li><li>Nucleation</li><li>Blocked pores</li></ol><em>hours</em></div>
+            <div class="track microbes"><b>Microbes</b><ol><li>Conditioning film</li><li>Attachment</li><li>EPS growth</li><li>Shading and clogging</li></ol><em>days to weeks</em></div>
+            <figcaption><strong>The open test:</strong> in the literature I reviewed, no system had shown stable, high-rate operation for more than 7 days in water that was both hypersaline and heavily biofouled.</figcaption>
+          </figure>
+
+          <figure class="fig wide">
+            <h4>Four ways to fight back</h4>
+            <ul class="families">
+              <li><b>Structure</b><span>3D bodies, salt-return channels, Janus wetting</span></li>
+              <li><b>Surface chemistry</b><span>Metal-polyphenol and zwitterionic coatings</span></li>
+              <li><b>Antimicrobial action</b><span>Photocatalysts and metal nanoparticles, with leaching checked</span></li>
+              <li><b>Salt harvesting</b><span>Crystallise it where it can be collected</span></li>
+            </ul>
+          </figure>
+
+          <figure class="fig wide">
+            <h4>A shared test I propose</h4>
+            <dl class="protocol"><div><dt>Irradiance</dt><dd>1 kW m⁻²<small>AM 1.5G</small></dd></div><div><dt>Feed</dt><dd>3.5 wt%<small>NaCl</small></dd></div><div><dt>Air</dt><dd>25 °C<small>ambient</small></dd></div><div><dt>Humidity</dt><dd>50%<small>relative</small></dd></div><div><dt>Stability</dt><dd>100 h<small>minimum, continuous</small></dd></div></dl>
+            <figcaption>Fixed conditions make rates comparable. Real-water fouling tests should be run on top of this baseline.</figcaption>
+          </figure>
         </div>
       </section>
     </section>
@@ -466,7 +548,7 @@
         </section>
         <div class="other-honors">
           <a id="alumni-academy" class="certificate" href="https://www.credential.net/05c6181a-b1c4-4798-bbff-1e575ba312d6#acc.2C0ZmxSr" target="_blank" rel="noopener noreferrer">
-            <img src="assets/logos/global-ugrad-pakistan.png" width="500" height="500" loading="lazy" decoding="async" alt="Global UGRAD Pakistan">
+            <img src="assets/logos/irex.svg" width="100" height="37" loading="lazy" decoding="async" alt="">
             <span>
               <strong>IREX Alumni Academy</strong>
               I completed IREX’s training for Global UGRAD alumni.

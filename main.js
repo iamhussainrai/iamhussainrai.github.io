@@ -121,7 +121,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }
     }
   }, {threshold:.06});
-  document.querySelectorAll('.chapter h2,.skills-intro,.skill-group,.heading,.project,.explain,.exhibit,.bio,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
+  document.querySelectorAll('.chapter h2,.skills-intro,.skill-group,.heading,.project,.lab-head,.fig,.bio,.campus,.history > div,.recognition > div,.service-intro,.service-photos figure,blockquote,.stories > div,#contact .wrap').forEach(el => observer.observe(el));
 }
 reduced.addEventListener('change', () => {
   if (reduced.matches) {
@@ -182,48 +182,126 @@ if (dialog.showModal) {
   });
 }
 
-// Load only on request. The still image and descriptions stay put until a
-// completely rendered model is available. No WebGL or animation loop is used.
-const explore = document.querySelector('.explore');
-const exhibit = document.querySelector('#illustration');
-const statusText = exhibit.querySelector('[role=status]');
-let stop;
-function checkMotion() {
-  if (reduced.matches && stop) stop();
-  explore.hidden = reduced.matches || !!stop;
-  document.querySelector('.model-link span').textContent = reduced.matches ? 'Solar still illustration' : 'Explore 3D model';
+// Keep the poster and topic explanations usable before WebGL is requested.
+const lab = document.querySelector('#illustration');
+const launch = lab.querySelector('.explore');
+const notice = lab.querySelector('.lab-status');
+const out = name => lab.querySelector('[data-out="' + name + '"]');
+let model;
+let topic = 'light';
+
+// Apparent solar-to-vapour efficiency: rate × latent heat ÷ 1 sun (3.6 MJ m⁻² h⁻¹).
+const rateInput = lab.querySelector('#rate');
+rateInput.addEventListener('input', event => {
+  const rate = Number(event.target.value), eta = rate * 2.43 / 3.6 * 100;
+  out('rate').textContent = rate.toFixed(2) + ' kg m⁻² h⁻¹';
+  out('eta').textContent = Math.round(eta) + '%';
+  out('verdict').textContent = eta > 100
+    ? 'Above 100%: energy also came from the surroundings, or an assumption needs checking.'
+    : 'Within what sunlight alone could supply, before losses.';
+  const check = lab.querySelector('.check');
+  check.style.setProperty('--fill', Math.min(100, eta / 2.7) + '%');
+  check.classList.toggle('over', eta > 100);
+});
+
+rateInput.disabled = false;
+rateInput.dispatchEvent(new Event('input'));
+
+const panels = [...lab.querySelectorAll('.modes > li')];
+const tabs = lab.querySelector('.tabs');
+function select(mode) {
+  topic = mode;
+  panels.forEach(panel => { panel.hidden = panel.dataset.mode !== mode; });
+  [...tabs.children].forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.mode === mode)));
+  lab.querySelector('.legend').hidden = !lab.classList.contains('live') || mode !== 'heat';
+  model?.set({mode});
 }
-reduced.addEventListener('change', checkMotion);
-checkMotion();
-explore.addEventListener('click', async () => {
-  explore.disabled = true;
-  statusText.textContent = 'Loading 3D view…';
+panels.forEach(panel => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.mode = panel.dataset.mode;
+  button.textContent = panel.querySelector('h4').textContent;
+  button.addEventListener('click', () => select(button.dataset.mode));
+  tabs.append(button);
+});
+tabs.hidden = false;
+lab.classList.add('ready');
+select(topic);
+
+function showScene(live) {
+  lab.classList.toggle('live', live);
+  lab.querySelectorAll('.shape,.geometry,.view-controls,.slider').forEach(el => { el.hidden = !live; });
+  lab.querySelector('.legend').hidden = !live || topic !== 'heat';
+  notice.textContent = live ? '' : '3D is unavailable here. You can still explore the illustration and all six topics.';
+}
+
+async function startModel() {
+  if (model || launch.disabled) return;
+  const fromPoster = document.activeElement === launch;
+  launch.disabled = true;
+  launch.querySelector('span').textContent = 'Loading 3D…';
+  notice.textContent = 'Loading the interactive evaporator…';
   try {
-    const {mount} = await import('./model.js');
-    if (reduced.matches) {
-      statusText.textContent = '';
-      return;
-    }
-    const teardown = mount(exhibit, () => {
-      stop();
-      explore.focus();
-    });
-    stop = () => {
-      teardown();
-      stop = undefined;
-      checkMotion();
-      statusText.textContent = '';
-    };
-    explore.hidden = true;
-    statusText.textContent = 'Drag sideways to rotate or select a stage.';
-    const list = exhibit.querySelector('.stages');
-    const y = list.getBoundingClientRect().top;
-    if (mobile.matches || y < header.offsetHeight || y >= innerHeight) {
-      list.scrollIntoView({block: 'start'});
-    }
-  } catch {
-    statusText.textContent = 'The 3D view is unavailable. The illustration and steps are still here.';
-  } finally {
-    explore.disabled = false;
+    const {mount} = await import('./model.js?v=evaporator');
+    model = mount(lab);
+  } catch (error) {
+    showScene(false);
+    launch.hidden = true;
+    return;
   }
+  launch.hidden = true;
+  showScene(true);
+  model.canvas.addEventListener('webglcontextlost', () => showScene(false));
+  model.canvas.addEventListener('webglcontextrestored', () => showScene(true));
+  if (fromPoster && document.activeElement === document.body) {
+    lab.querySelector('[data-turn]').focus({preventScroll: true});
+  }
+
+  const format = {
+    ratio: v => v.toFixed(2),
+    salinity: v => v + ' wt% NaCl',
+    hours: v => v + ' h',
+    days: v => 'Day ' + v
+  };
+  for (const name of Object.keys(format)) {
+    lab.querySelector('#' + name).addEventListener('input', event => {
+      const value = Number(event.target.value);
+      out(name).textContent = format[name](value);
+      if (name === 'ratio') out('area').textContent = (1 + 4 * value).toFixed(1) + '×';
+      model.set({[name]: value});
+    });
+    // Browsers can restore slider positions on reload.
+    lab.querySelector('#' + name).dispatchEvent(new Event('input'));
+  }
+  lab.querySelectorAll('[data-shape]').forEach(button => button.addEventListener('click', () => {
+    const flat = button.dataset.shape === 'flat';
+    lab.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    lab.querySelector('.geometry input').disabled = flat;
+    out('area').textContent = flat ? '1.0×' : (1 + 4 * Number(lab.querySelector('#ratio').value)).toFixed(1) + '×';
+    model.set({shape: button.dataset.shape});
+  }));
+  lab.querySelectorAll('[data-turn]').forEach(button => button.addEventListener('click', () => model.turn(Number(button.dataset.turn))));
+  lab.querySelector('[data-reset]').addEventListener('click', () => model.reset());
+  const play = lab.querySelector('[data-play]');
+  function showPlay(playing) {
+    play.classList.toggle('paused', !playing);
+    play.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+  }
+  play.addEventListener('click', () => {
+    const playing = !model.state.playing;
+    model.set({playing});
+    showPlay(playing);
+  });
+  showPlay(model.state.playing);
+  reduced.addEventListener('change', () => showPlay(model.state.playing));
+  select(topic);
+}
+
+launch.hidden = false;
+launch.addEventListener('click', startModel);
+document.querySelectorAll('a[href="#illustration"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+        !event.altKey && !reduced.matches) startModel();
+  });
 });
