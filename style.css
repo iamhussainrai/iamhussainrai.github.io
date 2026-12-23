@@ -370,7 +370,7 @@ figcaption { margin-top: .65em; font-size: .91rem }
   .badges img { transition: transform .45s var(--ease) }
   .badges a:is(:hover,:focus-visible) img { transform: translateY(-4px) }
 }
-@media (max-width: 800px) {
+@media (max-width: 549px), (max-width: 800px) and (min-height: 501px) {
   .badges { grid-template-columns: 1fr; margin-top: 0 }
   .badges li + li { border-left: 0; border-top: 1px solid var(--line) }
   .badges a {
@@ -381,6 +381,20 @@ figcaption { margin-top: .65em; font-size: .91rem }
   .badges strong { align-self: end; font-size: clamp(1.05rem, 3vw, 1.3rem) }
   .badges a > span { align-self: center }
   .badges a .badge-link { align-self: start; margin-top: 4px }
+}
+/* Keep all three credential links together on short landscape screens. */
+@media (min-width: 550px) and (max-height: 500px) {
+  #irex-badges {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    padding-top: 14px; scroll-margin-top: 4px;
+  }
+  #irex-badges .date { margin: 0; font-size: .68rem; letter-spacing: .04em }
+  #irex-badges h4 { order: -1; margin: 0; font-size: 1.7rem }
+  .badges { width: 100%; margin-top: 14px }
+  .badges a { gap: 3px; padding: 3px 4px; font-size: .8rem }
+  .badges strong { font-size: .9rem }
+  .badges img { width: clamp(96px, 30svh, 148px); margin-bottom: 4px }
+  .badge-link { margin-top: 3px }
 }
 .other-honors { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; margin-top: clamp(24px, 3vw, 54px) }
 .other-honors p { margin: 0; border-top: 1px solid var(--line); padding-top: 20px }
